@@ -6,40 +6,71 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { services, courses, whyChooseUs, blogPosts } from '@/lib/constants';
 import { ArrowRight, GraduationCap } from 'lucide-react';
 import React from 'react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import Autoplay from 'embla-carousel-autoplay';
 
 const CourseCarousel = () => {
+  const plugin = React.useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: true })
+  );
+
   return (
-    <div className="w-full overflow-hidden">
-      <div className="flex animate-scroll group-hover:animation-pause">
-        {[...courses, ...courses].map((course, index) => (
-           <div key={index} className="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 p-2">
-            <Card className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 h-full">
-              <div className="relative aspect-video w-full h-full">
-                <Image
-                  src={course.imageUrl}
-                  alt={course.name}
-                  fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-110"
-                  data-ai-hint={course.imageHint}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-              </div>
-              <div className="absolute bottom-0 left-0 p-6">
-                <h3 className="font-headline text-2xl font-bold text-white">
-                  {course.name}
-                </h3>
-                 <p className="text-white/80 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-h-0 group-hover:max-h-40 overflow-hidden">
-                  {course.about}
-                </p>
-                 <Button asChild className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300" variant="outline">
-                  <Link href="/course">Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                </Button>
-              </div>
-            </Card>
-          </div>
+    <Carousel
+      opts={{
+        align: 'start',
+        loop: true,
+      }}
+      plugins={[plugin.current]}
+      onMouseEnter={plugin.current.stop}
+      onMouseLeave={plugin.current.reset}
+      className="w-full"
+    >
+      <CarouselContent>
+        {courses.map((course, index) => (
+          <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+            <div className="p-1 h-full">
+              <Card className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 h-full">
+                <div className="relative aspect-video w-full">
+                  <Image
+                    src={course.imageUrl}
+                    alt={course.name}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-110"
+                    data-ai-hint={course.imageHint}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                </div>
+                <div className="absolute bottom-0 left-0 p-6">
+                  <h3 className="font-headline text-2xl font-bold text-white">
+                    {course.name}
+                  </h3>
+                  <p className="text-white/80 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-h-0 group-hover:max-h-40 overflow-hidden">
+                    {course.about}
+                  </p>
+                  <Button
+                    asChild
+                    className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    variant="outline"
+                  >
+                    <Link href="/course">
+                      Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </Card>
+            </div>
+          </CarouselItem>
         ))}
-      </div>
-    </div>
+      </CarouselContent>
+      <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+      <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 z-10 hidden md:flex" />
+    </Carousel>
   );
 };
 
