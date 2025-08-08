@@ -112,7 +112,7 @@ export default function Home() {
             <Button asChild size="lg" variant="outline" className="border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors text-lg px-8 py-6">
               <Link href="/course">Explore Courses</Link>
             </Button>
-            <Button asChild size="lg" className="bg-transparent border border-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground transition-colors text-lg px-8 py-6">
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground transition-colors text-lg px-8 py-6">
               <Link href="/contact">Get a Quote</Link>
             </Button>
           </div>
@@ -193,7 +193,7 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogPosts.slice(0, 3).map((post) => (
               <Card key={post.title} className="overflow-hidden group">
-                <Link href={`/blog/${post.title.toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, '-')}`}>
+                <Link href={`/blog/${post.title.toLowerCase().replace(/[^a-z0-9\\s-]/g, "").replace(/\\s+/g, '-')}`}>
                   <div className="overflow-hidden">
                     <Image
                       src={post.imageUrl}
@@ -207,7 +207,7 @@ export default function Home() {
                 </Link>
                 <CardContent className="p-6">
                   <h3 className="font-headline text-lg font-semibold mb-2">
-                     <Link href={`/blog/${post.title.toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, '-')}`} className="hover:text-primary transition-colors">{post.title}</Link>
+                     <Link href={`/blog/${post.title.toLowerCase().replace(/[^a-z0-9\\s-]/g, "").replace(/\\s+/g, '-')}`} className="hover:text-primary transition-colors">{post.title}</Link>
                   </h3>
                   <p className="text-sm text-muted-foreground mb-4">
                     By {post.author} on {post.date}

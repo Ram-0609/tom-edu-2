@@ -80,7 +80,7 @@ export const Header = () => {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
+          <Button asChild>
             <Link href="/contact#quote">Get a Quote</Link>
           </Button>
         </div>
@@ -111,7 +111,7 @@ export const Header = () => {
                       {link.name}
                     </NavLink>
                   ))}
-                  <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                  <Button asChild>
                     <Link href="/contact#quote" onClick={() => setIsMobileMenuOpen(false)}>Get a Quote</Link>
                   </Button>
                 </nav>
