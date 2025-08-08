@@ -92,7 +92,7 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="bg-accent hover:bg-accent/90 text-accent-foreground transition-colors text-lg px-8 py-6"
+              className="border-white text-white bg-primary hover:bg-primary/90 transition-colors text-lg px-8 py-6"
             >
               <Link href="/contact#quote">Get a Quote</Link>
             </Button>
