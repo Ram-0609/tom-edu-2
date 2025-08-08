@@ -112,16 +112,28 @@ export default function Home() {
           </p>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
             {services.map(service => (
-              <Card
+               <Card
                 key={service.title}
-                className="text-center hover:shadow-lg transition-shadow"
+                className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300"
               >
-                <CardHeader>
-                  <CardTitle className="font-headline">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{service.description}</p>
-                </CardContent>
+                <div className="relative aspect-[4/3] w-full">
+                  <Image
+                    src={service.imageUrl}
+                    alt={service.title}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-110"
+                    data-ai-hint={service.imageHint}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                </div>
+                <div className="absolute bottom-0 left-0 p-6">
+                  <h3 className="font-headline text-2xl font-bold text-white">
+                    {service.title}
+                  </h3>
+                  <p className="text-white/80 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-h-0 group-hover:max-h-40">
+                    {service.description}
+                  </p>
+                </div>
               </Card>
             ))}
           </div>

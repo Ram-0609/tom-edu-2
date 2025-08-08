@@ -38,14 +38,20 @@ export const services = [
   {
     title: 'App Development',
     description: 'We build high-performance, feature-rich mobile applications for Android and iOS platforms.',
+    imageUrl: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcHAlMjBkZXZlbG9wbWVudHxlbnwwfHx8fDE3NTQzOTY0ODV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    imageHint: 'app development'
   },
   {
     title: 'Web Design',
     description: 'Creating stunning, user-friendly websites that are both visually appealing and highly functional.',
+    imageUrl: 'https://images.unsplash.com/photo-1547658719-da2b51169166?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWIlMjBkZXNpZ258ZW58MHx8fHwxNzU0Mzk2NTExfDA&ixlib=rb-4.1.0&q=80&w=1080',
+    imageHint: 'web design'
   },
   {
     title: 'Software Development',
     description: 'Custom software solutions designed to meet your unique business needs and streamline operations.',
+    imageUrl: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2Z0d2FyZSUyMGRldmVsb3BtZW50fGVufDB8fHx8MTc1NDM5NjUzMnww&ixlib=rb-4.1.0&q=80&w=1080',
+    imageHint: 'software development'
   },
 ];
 
@@ -272,5 +278,3 @@ export const blogPosts = [
     content: `<p>When starting a career in software development, one of the biggest decisions you’ll face is whether to become a full stack developer or specialize in a specific area like frontend, backend, or database development. A full stack developer is skilled in both frontend (user interface) and backend (server-side) technologies, offering a broad understanding of the entire development process. This path is ideal for those who enjoy working on multiple layers of an application, solving a variety of problems, and contributing to every phase of a project. Full stack developers are especially valuable in startups or small teams where versatility is key.</p><p>On the other hand, specialization allows you to deeply focus on one domain, such as crafting elegant and responsive interfaces (frontend), building powerful and scalable server logic (backend), or managing data with efficiency and security (database/DevOps). Specializing helps you become an expert in your chosen field, making you highly desirable for roles in larger companies where deep technical knowledge is needed.</p><p>While full stack developers gain flexibility and broader job opportunities, specialists often earn more in their niche due to their expertise. Ultimately, the right path depends on your interests, career goals, and preferred work style. If you love variety and rapid learning, full stack may be for you. If you enjoy mastering one craft and solving complex domain-specific challenges, specialization could be your best route. Whichever you choose, both paths offer exciting opportunities in today’s fast-evolving tech industry.</p>`
   },
 ];
-
-    
