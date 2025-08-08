@@ -213,7 +213,7 @@ export const courses = [
     highlights: ['Personalized content', 'Flexible scheduling', 'Experienced trainers'],
     keyFeatures: ['Addresses specific skill gaps', 'Improves team productivity', 'Hands-on workshops'],
     whatYouWillLearn: ['Proficiency in specific tools/technologies', 'Best practices for your tech stack', 'Improved team collaboration'],
-    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYB6R7_msHkYXlAMJqduuxbLYl9GGhWxX9PQ&s',
     imageHint: 'corporate training'
   },
 ];
@@ -272,3 +272,5 @@ export const blogPosts = [
     content: `<p>When starting a career in software development, one of the biggest decisions you’ll face is whether to become a full stack developer or specialize in a specific area like frontend, backend, or database development. A full stack developer is skilled in both frontend (user interface) and backend (server-side) technologies, offering a broad understanding of the entire development process. This path is ideal for those who enjoy working on multiple layers of an application, solving a variety of problems, and contributing to every phase of a project. Full stack developers are especially valuable in startups or small teams where versatility is key.</p><p>On the other hand, specialization allows you to deeply focus on one domain, such as crafting elegant and responsive interfaces (frontend), building powerful and scalable server logic (backend), or managing data with efficiency and security (database/DevOps). Specializing helps you become an expert in your chosen field, making you highly desirable for roles in larger companies where deep technical knowledge is needed.</p><p>While full stack developers gain flexibility and broader job opportunities, specialists often earn more in their niche due to their expertise. Ultimately, the right path depends on your interests, career goals, and preferred work style. If you love variety and rapid learning, full stack may be for you. If you enjoy mastering one craft and solving complex domain-specific challenges, specialization could be your best route. Whichever you choose, both paths offer exciting opportunities in today’s fast-evolving tech industry.</p>`
   },
 ];
+
+    
