@@ -85,14 +85,16 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="border-white text-white bg-primary hover:bg-primary/90 transition-colors text-lg px-8 py-6"
+              variant="outline"
+              className="border-white text-white bg-transparent hover:bg-white hover:text-primary transition-colors text-lg px-8 py-6"
             >
               <Link href="/course">Explore Courses</Link>
             </Button>
             <Button
               asChild
               size="lg"
-              className="border-white text-white bg-primary hover:bg-primary/90 transition-colors text-lg px-8 py-6"
+              variant="outline"
+              className="border-white text-white bg-transparent hover:bg-white hover:text-primary transition-colors text-lg px-8 py-6"
             >
               <Link href="/contact#quote">Get a Quote</Link>
             </Button>
