@@ -79,9 +79,8 @@ export default function CareerPage() {
                 <Image
                     src="https://images.unsplash.com/photo-1522071820081-009f0129c7da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYXBweSUyMG9mZmljZSUyMHRlYW18ZW58MHx8fHwxNzU0NDAyNjI4fDA&ixlib=rb-4.1.0&q=80&w=1080"
                     alt="Team collaboration"
-                    layout="fill"
-                    objectFit="cover"
-                    className="rounded-lg shadow-xl"
+                    fill
+                    className="rounded-lg shadow-xl object-cover"
                     data-ai-hint="happy office team"
                 />
             </div>

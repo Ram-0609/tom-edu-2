@@ -47,9 +47,8 @@ export default function AboutPage() {
               <Image 
                 src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGNvbGxhYm9yYXRpb258ZW58MHx8fHwxNzU0MzgzNjIxfDA&ixlib=rb-4.1.0&q=80&w=1080" 
                 alt="Our Mission" 
-                layout="fill" 
-                objectFit="cover" 
-                className="rounded-lg shadow-xl"
+                fill 
+                className="rounded-lg shadow-xl object-cover"
                 data-ai-hint="students collaboration"
               />
             </div>
@@ -64,9 +63,8 @@ export default function AboutPage() {
               <Image 
                 src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2FjaGluZyUyMHNlcnZpY2VzfGVufDB8fHx8MTc1NDM4NjExOHww&ixlib=rb-4.1.0&q=80&w=1080" 
                 alt="Coaching Services" 
-                layout="fill" 
-                objectFit="cover" 
-                className="rounded-lg shadow-xl"
+                fill
+                className="rounded-lg shadow-xl object-cover"
                 data-ai-hint="coaching services"
                 />
             </div>

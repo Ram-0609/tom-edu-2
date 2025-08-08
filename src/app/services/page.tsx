@@ -32,9 +32,8 @@ export default function ServicesPage() {
                             <Image
                               src={service.imageUrl}
                               alt={service.name}
-                              layout="fill"
-                              objectFit="cover"
-                              className="transition-transform duration-300 group-hover:scale-105"
+                              fill
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
                               data-ai-hint={service.imageHint}
                             />
                          </div>

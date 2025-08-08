@@ -17,7 +17,6 @@ const CourseCarousel = () => {
     <Carousel
       opts={{
         align: 'start',
-        loop: true,
       }}
       className="w-full"
     >
@@ -31,9 +30,8 @@ const CourseCarousel = () => {
                     <Image 
                       src={course.imageUrl} 
                       alt={course.name}
-                      layout="fill"
-                      objectFit="cover"
-                      className="group-hover:scale-105 transition-transform duration-300"
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
                       data-ai-hint={course.imageHint}
                     />
                   </div>
@@ -188,13 +186,12 @@ export default function Home() {
             {blogPosts.slice(0, 3).map(post => (
               <Card key={post.title} className="overflow-hidden group">
                 <Link href={`/blog/${post.slug}`}>
-                  <div className="overflow-hidden">
+                  <div className="relative w-full aspect-[3/2] overflow-hidden">
                     <Image
                       src={post.imageUrl}
                       alt={post.title}
-                      width={600}
-                      height={400}
-                      className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
                       data-ai-hint={post.imageHint}
                     />
                   </div>

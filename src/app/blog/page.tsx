@@ -28,9 +28,8 @@ export default function BlogPage() {
                     <Image
                       src={post.imageUrl}
                       alt={post.title}
-                      layout="fill"
-                      objectFit="cover"
-                      className="transition-transform duration-300 group-hover:scale-105"
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
                       data-ai-hint={post.imageHint}
                     />
                   </Link>
