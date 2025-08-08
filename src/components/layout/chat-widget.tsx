@@ -8,10 +8,24 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { MessageCircle, Send, X } from 'lucide-react';
 import { FormEvent, useEffect, useRef, useState, useTransition } from 'react';
+import { db } from '@/lib/firebase';
+import { collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, getDoc, setDoc } from 'firebase/firestore';
+import { v4 as uuidv4 } from 'uuid';
 
 type Message = {
+  id?: string;
   role: 'user' | 'model';
   content: string;
+  createdAt?: any;
+};
+
+const getOrSetConversationId = () => {
+  let conversationId = localStorage.getItem('conversationId');
+  if (!conversationId) {
+    conversationId = uuidv4();
+    localStorage.setItem('conversationId', conversationId);
+  }
+  return conversationId;
 };
 
 export function ChatWidget() {
@@ -19,25 +33,58 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isPending, startTransition] = useTransition();
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const [conversationId, setConversationId] = useState<string | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      const convId = getOrSetConversationId();
+      setConversationId(convId);
+      
+      const conversationRef = doc(db, 'conversations', convId);
+      getDoc(conversationRef).then(docSnap => {
+        if (!docSnap.exists()) {
+          setDoc(conversationRef, { createdAt: serverTimestamp() });
+        }
+      });
+
+      const q = query(collection(db, 'conversations', convId, 'messages'), orderBy('createdAt', 'asc'));
+      const unsubscribe = onSnapshot(q, (querySnapshot) => {
+        const msgs: Message[] = [];
+        querySnapshot.forEach((doc) => {
+          msgs.push({ id: doc.id, ...doc.data() } as Message);
+        });
+        setMessages(msgs);
+      });
+
+      return () => unsubscribe();
+    }
+  }, [open]);
 
   useEffect(() => {
     if (viewportRef.current) {
       viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
     }
   }, [messages, isPending]);
+  
+  const addMessage = async (message: Message) => {
+      if (!conversationId) return;
+      await addDoc(collection(db, 'conversations', conversationId, 'messages'), {
+        ...message,
+        createdAt: serverTimestamp(),
+      });
+  };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!input) return;
+    if (!input || !conversationId) return;
+
     const userMessage: Message = { role: 'user', content: input };
-    const newMessages: Message[] = [...messages, userMessage];
-    setMessages(newMessages);
+    await addMessage(userMessage);
     setInput('');
 
     startTransition(async () => {
-      const chatHistory = newMessages.slice(0, -1).map(m => ({
+       const chatHistory = messages.map(m => ({
         role: m.role,
         content: m.content
       }));
@@ -48,7 +95,8 @@ export function ChatWidget() {
       });
 
       if (result.response) {
-        setMessages((prev) => [...prev, { role: 'model', content: result.response }]);
+        const modelMessage: Message = { role: 'model', content: result.response };
+        await addMessage(modelMessage);
       }
     });
   };
@@ -78,7 +126,7 @@ export function ChatWidget() {
           <div className="space-y-4">
             {messages.map((message, index) => (
               <div
-                key={index}
+                key={message.id || index}
                 className={cn(
                   'flex w-max max-w-[75%] flex-col gap-2 rounded-lg px-3 py-2 text-sm',
                   message.role === 'user'
@@ -107,9 +155,9 @@ export function ChatWidget() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type a message..."
-            disabled={isPending}
+            disabled={isPending || !conversationId}
           />
-          <Button type="submit" size="icon" disabled={isPending}>
+          <Button type="submit" size="icon" disabled={isPending || !conversationId}>
             <Send className="h-4 w-4" />
           </Button>
         </form>
