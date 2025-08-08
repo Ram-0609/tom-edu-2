@@ -6,16 +6,20 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { services, courses, whyChooseUs, blogPosts } from '@/lib/constants';
 import { ArrowRight, ChevronLeft, ChevronRight, GraduationCap } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-const CourseCarouselFade = () => {
+const CourseCarouselKenBurns = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [prevIndex, setPrevIndex] = useState<number | null>(null);
 
   const handleNext = () => {
-    setActiveIndex((prevIndex) => (prevIndex + 1) % courses.length);
+    setPrevIndex(activeIndex);
+    setActiveIndex((prev) => (prev + 1) % courses.length);
   };
 
   const handlePrev = () => {
-    setActiveIndex((prevIndex) => (prevIndex - 1 + courses.length) % courses.length);
+    setPrevIndex(activeIndex);
+    setActiveIndex((prev) => (prev - 1 + courses.length) % courses.length);
   };
   
   useEffect(() => {
@@ -23,39 +27,42 @@ const CourseCarouselFade = () => {
       handleNext();
     }, 5000);
     return () => clearInterval(interval);
-  }, []);
+  }, [activeIndex]);
 
   return (
-    <div className="relative w-full max-w-sm mx-auto h-[400px] flex items-center justify-center">
+    <div className="relative w-full max-w-sm mx-auto h-[400px] flex items-center justify-center overflow-hidden rounded-lg shadow-2xl">
       <div className="relative w-full h-full">
         {courses.map((course, index) => (
-            <div
-              key={course.name}
-              className="absolute w-full h-full transition-opacity duration-1000 ease-in-out"
-              style={{
-                opacity: index === activeIndex ? 1 : 0,
-                zIndex: index === activeIndex ? 10 : 1,
-              }}
-            >
-              <Card className="h-full w-full flex flex-col shadow-2xl bg-card/80 backdrop-blur-sm border-primary/20">
-                <CardHeader>
-                  <CardTitle className="font-headline text-xl text-center">{course.name}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col items-center justify-center text-center">
-                  <GraduationCap className="w-16 h-16 text-primary mb-4" />
-                  <p className="text-sm text-muted-foreground mb-4">{course.about}</p>
-                  <Button asChild>
-                    <Link href="/course">Learn More</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
+          <div
+            key={course.name}
+            className={cn(
+              'absolute w-full h-full bg-card/80 backdrop-blur-sm border-primary/20',
+              'transition-opacity duration-1000 ease-in-out',
+              'animate-ken-burns',
+              index === activeIndex ? 'opacity-100 z-10' : 'opacity-0 z-0',
+              index === prevIndex ? 'z-5' : ''
+            )}
+            style={{ animationDirection: index % 2 === 0 ? 'normal' : 'reverse' }}
+          >
+            <Card className="h-full w-full flex flex-col bg-transparent shadow-none border-none">
+              <CardHeader>
+                <CardTitle className="font-headline text-xl text-center">{course.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-grow flex flex-col items-center justify-center text-center">
+                <GraduationCap className="w-16 h-16 text-primary mb-4" />
+                <p className="text-sm text-muted-foreground mb-4">{course.about}</p>
+                <Button asChild>
+                  <Link href="/course">Learn More</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         ))}
       </div>
-       <Button variant="outline" size="icon" onClick={handlePrev} className="absolute left-[-50px] z-20 bg-background/50 hover:bg-background/80">
+       <Button variant="outline" size="icon" onClick={handlePrev} className="absolute left-4 z-20 bg-background/50 hover:bg-background/80">
         <ChevronLeft />
       </Button>
-      <Button variant="outline" size="icon" onClick={handleNext} className="absolute right-[-50px] z-20 bg-background/50 hover:bg-background/80">
+      <Button variant="outline" size="icon" onClick={handleNext} className="absolute right-4 z-20 bg-background/50 hover:bg-background/80">
         <ChevronRight />
       </Button>
     </div>
@@ -127,7 +134,7 @@ export default function Home() {
             Kickstart your career with our industry-leading courses.
           </p>
           <div className="mt-12">
-            <CourseCarouselFade />
+            <CourseCarouselKenBurns />
           </div>
         </div>
       </section>
@@ -205,3 +212,5 @@ export default function Home() {
     </>
   );
 }
+
+    

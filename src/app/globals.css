@@ -94,4 +94,45 @@
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
   }
+
+  .animate-ken-burns {
+    animation: ken-burns 15s ease-out infinite;
+  }
+
+  @keyframes ken-burns {
+    0%, 100% {
+      transform: scale(1) translate(0, 0);
+      transform-origin: center center;
+    }
+    12.5% {
+      transform: scale(1.1) translate(-2%, 2%);
+      transform-origin: top left;
+    }
+    25% {
+      transform: scale(1) translate(0, 0);
+      transform-origin: top right;
+    }
+    37.5% {
+      transform: scale(1.1) translate(2%, -2%);
+      transform-origin: bottom right;
+    }
+    50% {
+      transform: scale(1) translate(0, 0);
+      transform-origin: bottom left;
+    }
+    62.5% {
+      transform: scale(1.1) translate(-2%, -2%);
+      transform-origin: top left;
+    }
+    75% {
+      transform: scale(1) translate(0, 0);
+      transform-origin: bottom right;
+    }
+    87.5% {
+      transform: scale(1.1) translate(2%, 2%);
+      transform-origin: top right;
+    }
+  }
 }
+
+    
