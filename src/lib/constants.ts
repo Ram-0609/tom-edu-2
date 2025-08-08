@@ -201,7 +201,7 @@ export const courses = [
     highlights: ['Apple\'s latest technologies', 'Project-based learning', 'Portfolio development'],
     keyFeatures: ['Focus on design principles', 'Code quality and best practices', 'Small batch sizes'],
     whatYouWillLearn: ['Developing native iOS and iPadOS apps', 'Using Apple\'s frameworks effectively', 'The app submission process'],
-    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
+    imageUrl: 'https://plus.unsplash.com/premium_photo-1719930119086-b959a1490459?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGlwaG9uZSUyMGFwcHN8ZW58MHx8MHx8fDA%3D',
     imageHint: 'ios development'
   },
   {

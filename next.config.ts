@@ -63,6 +63,10 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'media2.dev.to',
+      },
+      {
+        protocol: 'https',
+        hostname: 'plus.unsplash.com',
       }
     ],
   },
