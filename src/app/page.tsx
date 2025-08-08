@@ -1,61 +1,50 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { services, courses, whyChooseUs, blogPosts } from '@/lib/constants';
-import { ArrowRight, ChevronLeft, ChevronRight, GraduationCap } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ArrowRight, GraduationCap } from 'lucide-react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from '@/components/ui/carousel';
 
 const CourseCarousel = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const carouselRef = useRef<HTMLDivElement>(null);
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % courses.length);
-  };
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + courses.length) % courses.length);
-  };
-
-  useEffect(() => {
-    const interval = setInterval(handleNext, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <div className="relative w-full max-w-sm mx-auto h-[400px] overflow-hidden rounded-lg shadow-2xl">
-      <div
-        ref={carouselRef}
-        className="flex w-full h-full transition-transform duration-500 ease-in-out"
-        style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-      >
-        {courses.map((course) => (
-          <div key={course.name} className="w-full h-full flex-shrink-0">
-            <Card className="h-full w-full flex flex-col bg-card/80 backdrop-blur-sm border-primary/20 shadow-none border-none">
-              <CardHeader>
-                <CardTitle className="font-headline text-xl text-center">{course.name}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex-grow flex flex-col items-center justify-center text-center">
-                <GraduationCap className="w-16 h-16 text-primary mb-4" />
-                <p className="text-sm text-muted-foreground mb-4">{course.about}</p>
-                <Button asChild>
-                  <Link href="/course">Learn More</Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+    <Carousel
+      opts={{
+        align: 'start',
+        loop: true,
+      }}
+      className="w-full"
+    >
+      <CarouselContent>
+        {courses.map((course, index) => (
+          <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+            <div className="p-1 h-full">
+              <Card className="h-full flex flex-col bg-card/80 backdrop-blur-sm border-primary/20">
+                <CardHeader>
+                  <CardTitle className="font-headline text-xl text-center h-12 flex items-center justify-center">
+                    {course.name}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow flex flex-col items-center justify-center text-center">
+                  <GraduationCap className="w-16 h-16 text-primary mb-4" />
+                  <p className="text-sm text-muted-foreground mb-4 h-24 overflow-hidden">
+                    {course.about}
+                  </p>
+                  <Button asChild>
+                    <Link href="/course">Learn More</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </CarouselItem>
         ))}
-      </div>
-      <Button variant="outline" size="icon" onClick={handlePrev} className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-background/50 hover:bg-background/80">
-        <ChevronLeft />
-      </Button>
-      <Button variant="outline" size="icon" onClick={handleNext} className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-background/50 hover:bg-background/80">
-        <ChevronRight />
-      </Button>
-    </div>
+      </CarouselContent>
+    </Carousel>
   );
 };
 
@@ -70,7 +59,10 @@ export default function Home() {
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover -z-10"
         >
-          <source src="https://video-previews.elements.envatousercontent.com/430c5bb2-553a-4cac-bdf8-c5011c15a352/watermarked_preview/watermarked_preview.mp4" type="video/mp4" />
+          <source
+            src="https://video-previews.elements.envatousercontent.com/430c5bb2-553a-4cac-bdf8-c5011c15a352/watermarked_preview/watermarked_preview.mp4"
+            type="video/mp4"
+          />
         </video>
         <div className="absolute top-0 left-0 w-full h-full bg-black/50"></div>
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white p-4">
@@ -78,13 +70,22 @@ export default function Home() {
             Unlock Your Potential with TOM Education Hub
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/90">
-            Your gateway to mastering the latest technologies and advancing your career.
+            Your gateway to mastering the latest technologies and advancing your
+            career.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="border-white text-white bg-primary hover:bg-primary/90 transition-colors text-lg px-8 py-6">
+            <Button
+              asChild
+              size="lg"
+              className="border-white text-white bg-primary hover:bg-primary/90 transition-colors text-lg px-8 py-6"
+            >
               <Link href="/course">Explore Courses</Link>
             </Button>
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground transition-colors text-lg px-8 py-6">
+            <Button
+              asChild
+              size="lg"
+              className="bg-accent hover:bg-accent/90 text-accent-foreground transition-colors text-lg px-8 py-6"
+            >
               <Link href="/contact#quote">Get a Quote</Link>
             </Button>
           </div>
@@ -100,8 +101,11 @@ export default function Home() {
             We provide a wide range of services to help you achieve your goals.
           </p>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            {services.map((service) => (
-              <Card key={service.title} className="text-center hover:shadow-lg transition-shadow">
+            {services.map(service => (
+              <Card
+                key={service.title}
+                className="text-center hover:shadow-lg transition-shadow"
+              >
                 <CardHeader>
                   <CardTitle className="font-headline">{service.title}</CardTitle>
                 </CardHeader>
@@ -113,7 +117,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
+
       <section id="courses" className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl font-bold tracking-tight text-center">
@@ -136,18 +140,26 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
             <Card>
               <CardHeader>
-                <CardTitle className="font-headline">{whyChooseUs.mission.title}</CardTitle>
+                <CardTitle className="font-headline">
+                  {whyChooseUs.mission.title}
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">{whyChooseUs.mission.content}</p>
+                <p className="text-muted-foreground">
+                  {whyChooseUs.mission.content}
+                </p>
               </CardContent>
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle className="font-headline">{whyChooseUs.support.title}</CardTitle>
+                <CardTitle className="font-headline">
+                  {whyChooseUs.support.title}
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">{whyChooseUs.support.content}</p>
+                <p className="text-muted-foreground">
+                  {whyChooseUs.support.content}
+                </p>
               </CardContent>
             </Card>
           </div>
@@ -163,7 +175,7 @@ export default function Home() {
             Latest news, articles, and resources from our team of experts.
           </p>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogPosts.slice(0, 3).map((post) => (
+            {blogPosts.slice(0, 3).map(post => (
               <Card key={post.title} className="overflow-hidden group">
                 <Link href={`/blog/${post.slug}`}>
                   <div className="overflow-hidden">
@@ -179,7 +191,12 @@ export default function Home() {
                 </Link>
                 <CardContent className="p-6">
                   <h3 className="font-headline text-lg font-semibold mb-2">
-                     <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">{post.title}</Link>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="hover:text-primary transition-colors"
+                    >
+                      {post.title}
+                    </Link>
                   </h3>
                   <p className="text-sm text-muted-foreground mb-4">
                     By {post.author} on {post.date}
