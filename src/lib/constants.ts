@@ -177,7 +177,7 @@ export const courses = [
     highlights: ['Google Technology', 'Rapid Development', 'Scalable solutions'],
     keyFeatures: ['Serverless architecture', 'Real-time data sync', 'Full app lifecycle management'],
     whatYouWillLearn: ['Building serverless apps', 'Implementing secure user authentication', 'Automating backend logic'],
-    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
+    imageUrl: 'https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fr0x6525e988x1j45hl6w.png',
     imageHint: 'firebase logo'
   },
   {
