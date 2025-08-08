@@ -43,7 +43,7 @@ export function Footer() {
             <p className="text-sm text-muted-foreground mb-4">Stay updated with our latest news and offers.</p>
             <form className="flex gap-2">
               <Input type="email" placeholder="Enter your email" className="flex-grow" />
-              <Button type="submit" className="bg-accent hover:bg-accent/90">Subscribe</Button>
+              <Button type="submit">Subscribe</Button>
             </form>
             <div className="flex gap-4 mt-4">
               <Link href="https://twitter.com" target="_blank" rel="noopener noreferrer"><Twitter className="h-5 w-5 text-muted-foreground hover:text-primary" /></Link>
