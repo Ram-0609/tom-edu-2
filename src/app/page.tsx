@@ -31,15 +31,24 @@ const CourseCarousel = () => {
         {courses.map((course, index) => (
           <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
             <div className="p-1 h-full">
-              <Card className="h-full flex flex-col bg-card/80 backdrop-blur-sm border-primary/20">
-                <CardHeader>
+              <Card className="h-full flex flex-col bg-card/80 backdrop-blur-sm border-primary/20 overflow-hidden">
+                <CardHeader className='p-0'>
+                  <div className="relative aspect-video w-full">
+                    <Image 
+                      src={course.imageUrl} 
+                      alt={course.name}
+                      layout="fill"
+                      objectFit="cover"
+                      className="group-hover:scale-105 transition-transform duration-300"
+                      data-ai-hint={course.imageHint}
+                    />
+                  </div>
+                </CardHeader>
+                <CardContent className="flex-grow flex flex-col items-center justify-center text-center p-6">
                   <CardTitle className="font-headline text-xl text-center h-12 flex items-center justify-center">
                     {course.name}
                   </CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col items-center justify-center text-center">
-                  <GraduationCap className="w-16 h-16 text-primary mb-4" />
-                  <p className="text-sm text-muted-foreground mb-4 h-24 overflow-hidden">
+                  <p className="text-sm text-muted-foreground mb-4 h-24 overflow-hidden mt-2">
                     {course.about}
                   </p>
                   <Button asChild>

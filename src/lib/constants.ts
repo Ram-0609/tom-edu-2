@@ -128,6 +128,8 @@ export const courses = [
     highlights: ['Live Projects', 'Expert Mentors', 'Certification'],
     keyFeatures: ['Code Reviews', 'Career Support', 'Flexible Schedule'],
     whatYouWillLearn: ['Building modern web UIs', 'State management with Redux', 'Consuming REST APIs'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'frontend code'
   },
   {
     name: 'Full Stack Development',
@@ -138,6 +140,8 @@ export const courses = [
     highlights: ['End-to-end Project', 'Comprehensive Curriculum', 'Job Assistance'],
     keyFeatures: ['Full-stack Application', 'DevOps basics', 'Portfolio Building'],
     whatYouWillLearn: ['Creating complete web applications', 'API design and development', 'Database management'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'server architecture'
   },
   {
     name: 'Web Development',
@@ -148,6 +152,8 @@ export const courses = [
     highlights: ['Real-world projects', 'Mentorship', 'Certification'],
     keyFeatures: ['Practical skills', 'Project-based learning', 'Community access'],
     whatYouWillLearn: ['How to build a full-featured web application', 'Database design', 'Deployment strategies'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'web design'
   },
   {
     name: 'Prompt Engineering',
@@ -158,6 +164,8 @@ export const courses = [
     highlights: ['Cutting-edge skills', 'Hands-on practice', 'Expert-led sessions'],
     keyFeatures: ['Practical examples', 'Use-case exploration', 'Small class size'],
     whatYouWillLearn: ['Crafting effective prompts', 'Optimizing AI responses', 'Integrating AI into workflows'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'ai prompt'
   },
   {
     name: 'Firebase Studio',
@@ -168,6 +176,8 @@ export const courses = [
     highlights: ['Google Technology', 'Rapid Development', 'Scalable solutions'],
     keyFeatures: ['Serverless architecture', 'Real-time data sync', 'Full app lifecycle management'],
     whatYouWillLearn: ['Building serverless apps', 'Implementing secure user authentication', 'Automating backend logic'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'firebase logo'
   },
   {
     name: 'Android Mobile Apps',
@@ -178,6 +188,8 @@ export const courses = [
     highlights: ['Official Google curriculum', 'Build a portfolio app', 'Career guidance'],
     keyFeatures: ['Modern development practices', 'Hands-on coding', 'Expert instructors'],
     whatYouWillLearn: ['Building native Android apps from scratch', 'Implementing modern UI/UX', 'Publishing and maintaining apps'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'android development'
   },
   {
     name: 'iOS Mobile Apps',
@@ -188,6 +200,8 @@ export const courses = [
     highlights: ['Apple\'s latest technologies', 'Project-based learning', 'Portfolio development'],
     keyFeatures: ['Focus on design principles', 'Code quality and best practices', 'Small batch sizes'],
     whatYouWillLearn: ['Developing native iOS and iPadOS apps', 'Using Apple\'s frameworks effectively', 'The app submission process'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'ios development'
   },
   {
     name: 'Custom Software Tools',
@@ -198,6 +212,8 @@ export const courses = [
     highlights: ['Personalized content', 'Flexible scheduling', 'Experienced trainers'],
     keyFeatures: ['Addresses specific skill gaps', 'Improves team productivity', 'Hands-on workshops'],
     whatYouWillLearn: ['Proficiency in specific tools/technologies', 'Best practices for your tech stack', 'Improved team collaboration'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'corporate training'
   },
 ];
 export const whyChooseUs = {
