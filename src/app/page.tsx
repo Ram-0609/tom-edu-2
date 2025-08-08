@@ -15,7 +15,7 @@ import React from 'react';
 
 const CourseCarousel = () => {
   const plugin = React.useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: true, playOnInit: true, direction: 'rtl' })
+    Autoplay({ delay: 1500, stopOnInteraction: true, playOnInit: true, direction: 'rtl' })
   );
 
   return (
