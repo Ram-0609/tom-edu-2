@@ -15,7 +15,7 @@ import React from 'react';
 
 const CourseCarousel = () => {
   const plugin = React.useRef(
-    Autoplay({ delay: 1500, stopOnInteraction: true, playOnInit: true, direction: 'rtl' })
+    Autoplay({ delay: 1500, stopOnInteraction: false, playOnInit: true, direction: 'ltr' })
   );
 
   return (
@@ -25,8 +25,6 @@ const CourseCarousel = () => {
         loop: true,
       }}
       plugins={[plugin.current]}
-      onMouseEnter={plugin.current.stop}
-      onMouseLeave={plugin.current.reset}
       className="w-full"
     >
       <CarouselContent>
