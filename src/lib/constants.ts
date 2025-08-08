@@ -165,7 +165,7 @@ export const courses = [
     highlights: ['Cutting-edge skills', 'Hands-on practice', 'Expert-led sessions'],
     keyFeatures: ['Practical examples', 'Use-case exploration', 'Small class size'],
     whatYouWillLearn: ['Crafting effective prompts', 'Optimizing AI responses', 'Integrating AI into workflows'],
-    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxBubEKAZDnlrMpOZGB7kut_3rIwgLVHQj3A&s',
     imageHint: 'ai prompt'
   },
   {
@@ -259,7 +259,7 @@ export const blogPosts = [
     date: 'Oct 15, 2023',
     imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG45EAOzk9wppjU9ABAJLWNzEZ4CyU0OrGGFI4IuCpZuui6kJGFgvMjs0TGTwsaf-chS4&usqp=CAU',
     imageHint: 'code screen',
-    content: `<p>Choosing your first programming language can feel overwhelming with so many options available, but the right choice depends on your goals, interests, and learning style. If you're aiming to build websites, HTML, CSS, and JavaScript are essential starting points for frontend development. For backend development, Python is often recommended due to its simple syntax and wide range of applications—from web development and data analysis to artificial intelligence and automation. Python is beginner-friendly and has a massive supportive community, making it perfect for new coders.</p><p>If you're interested in mobile app development, Java (for Android) or Swift (for iOS) are industry standards. For those leaning toward game development, C# with Unity or C++ for high-performance games can be ideal. On the other hand, JavaScript is versatile for both frontend and backend (using Node.js), making it a great all-rounder for web applications. It's also important to consider community support, available learning resources, and job demand when making your decision.</p><p>No matter which language you start with, the most crucial part is to focus on mastering the fundamentals of programming—such as logic, problem-solving, and syntax structure—as these concepts are transferable to other languages later. Begin with a language that aligns with your project goals or interests, stay consistent, and gradually build confidence as you move forward in your programming journey.</p>`
+    content: `<p>Choosing your first programming language can feel overwhelming with so many options available, but the right choice depends on your goals, interests, and learning style. If you\'re aiming to build websites, HTML, CSS, and JavaScript are essential starting points for frontend development. For backend development, Python is often recommended due to its simple syntax and wide range of applications—from web development and data analysis to artificial intelligence and automation. Python is beginner-friendly and has a massive supportive community, making it perfect for new coders.</p><p>If you\'re interested in mobile app development, Java (for Android) or Swift (for iOS) are industry standards. For those leaning toward game development, C# with Unity or C++ for high-performance games can be ideal. On the other hand, JavaScript is versatile for both frontend and backend (using Node.js), making it a great all-rounder for web applications. It\'s also important to consider community support, available learning resources, and job demand when making your decision.</p><p>No matter which language you start with, the most crucial part is to focus on mastering the fundamentals of programming—such as logic, problem-solving, and syntax structure—as these concepts are transferable to other languages later. Begin with a language that aligns with your project goals or interests, stay consistent, and gradually build confidence as you move forward in your programming journey.</p>`
   },
   {
     slug: 'full-stack-vs-specialization-which-path-is-right-for-you',
@@ -273,3 +273,4 @@ export const blogPosts = [
   },
 ];
 
+    
