@@ -19,8 +19,8 @@ const MessageSchema = z.object({
 const CustomerSupportChatbotInputSchema = z.object({
   name: z.string().optional().describe('The user\'s name.'),
   email: z.string().optional().describe('The user\'s email address.'),
-  message: z.string().describe('The user message to the chatbot.'),
-  conversationHistory: z.array(MessageSchema).optional().describe('The history of the conversation.'),
+  message: z.string().describe('The user\'s latest message to the chatbot.'),
+  conversationHistory: z.array(MessageSchema).optional().describe('The history of the conversation so far.'),
 });
 export type CustomerSupportChatbotInput = z.infer<typeof CustomerSupportChatbotInputSchema>;
 
@@ -48,7 +48,7 @@ Here is some information about TOM Education Hub:
 - Our office is at: F2, ENPEE Arcade, 1, Medical College Rd, Eswari Nagar, Sundram Nagar, Thanjavur, Tamil Nadu 613004.
 - Our contact email is totalom.ind@gmail.com and phone is 098844 11456.
 
-A user has started a conversation. If their name and email are provided, take note of them.
+A user has started a conversation. If their name and email are provided, take note of them for context.
 User Name: {{name}}
 User Email: {{email}}
 
@@ -59,7 +59,7 @@ Here is the conversation history:
   {{role}}: {{content}}
 {{/each}}
 
-User: {{message}}
+User (latest message): {{message}}
 Assistant: `,
   config: {
     model: 'googleai/gemini-1.5-flash',

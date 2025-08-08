@@ -46,8 +46,10 @@ export function ChatWidget() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const viewportRef = useRef<HTMLDivElement>(null);
+  const [isNewConversation, setIsNewConversation] = useState(false);
 
   useEffect(() => {
+    // Only run this when the widget is opened.
     if (open) {
       const convId = getOrSetConversationId();
       setConversationId(convId);
@@ -56,9 +58,11 @@ export function ChatWidget() {
       const unsubConv = onSnapshot(conversationRef, (docSnap) => {
         if (docSnap.exists()) {
           setConversation({ id: docSnap.id, ...docSnap.data() } as Conversation);
+          setIsNewConversation(false);
         } else {
-          // New conversation
+          // Conversation doesn't exist in Firestore yet
           setConversation(null);
+          setIsNewConversation(true);
         }
       });
 
@@ -79,10 +83,11 @@ export function ChatWidget() {
   }, [open]);
 
   useEffect(() => {
+    // Auto-scroll to bottom
     if (viewportRef.current) {
       viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
     }
-  }, [messages, isPending, conversation]);
+  }, [messages, isPending]);
   
   const addMessage = async (message: Message) => {
       if (!conversationId) return;
@@ -96,32 +101,36 @@ export function ChatWidget() {
     e.preventDefault();
     if (!name || !email || !input || !conversationId) return;
 
+    // Create the conversation document in Firestore
     const conversationRef = doc(db, 'conversations', conversationId);
-    await setDoc(conversationRef, { name, email, createdAt: serverTimestamp() });
-    
-    await handleSubmit(e);
+    const newConversationData = { name, email, createdAt: serverTimestamp() };
+    await setDoc(conversationRef, newConversationData);
+    setConversation({ id: conversationId, ...newConversationData });
+    setIsNewConversation(false);
+
+    // Send the initial message
+    await handleSendMessage(input);
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!input || !conversationId) return;
+  const handleSendMessage = async (messageContent: string) => {
+     if (!messageContent.trim() || !conversationId) return;
 
-    const userMessage: Message = { role: 'user', content: input };
-    const currentInput = input;
-    setInput('');
+    const userMessage: Message = { role: 'user', content: messageContent };
     
+    // Add user message to Firestore
     await addMessage(userMessage);
 
     startTransition(async () => {
-       const chatHistory = messages.map(m => ({
+      // The `messages` state might not be updated yet, so we construct history manually
+       const chatHistory = [...messages, userMessage].map(m => ({
         role: m.role,
         content: m.content
       }));
 
       const result = await customerSupportChatbot({
-        name: conversation?.name,
-        email: conversation?.email,
-        message: currentInput,
+        name: conversation?.name || name,
+        email: conversation?.email || email,
+        message: messageContent,
         conversationHistory: chatHistory,
       });
 
@@ -130,6 +139,13 @@ export function ChatWidget() {
         await addMessage(modelMessage);
       }
     });
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const currentInput = input;
+    setInput('');
+    await handleSendMessage(currentInput);
   };
   
   const ChatConversation = () => (
@@ -151,11 +167,11 @@ export function ChatWidget() {
               </div>
             ))}
              {isPending && (
-              <div className="flex flex-col gap-2 rounded-lg px-3 py-2 text-sm bg-muted">
-                <div className="flex items-center space-x-2">
+              <div className="flex items-center justify-start">
+                <div className="flex space-x-1 p-2 rounded-lg bg-muted">
                     <span className="h-2 w-2 rounded-full bg-foreground/50 animate-pulse"></span>
-                    <span className="h-2 w-2 rounded-full bg-foreground/50 animate-pulse delay-75"></span>
-                    <span className="h-2 w-2 rounded-full bg-foreground/50 animate-pulse delay-150"></span>
+                    <span style={{ animationDelay: '0.1s', animationDuration: '1s' }} className="h-2 w-2 rounded-full bg-foreground/50 animate-pulse"></span>
+                    <span style={{ animationDelay: '0.2s', animationDuration: '1s' }} className="h-2 w-2 rounded-full bg-foreground/50 animate-pulse"></span>
                 </div>
               </div>
             )}
@@ -168,7 +184,7 @@ export function ChatWidget() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type a message..."
-            disabled={isPending || !conversationId}
+            disabled={isPending}
           />
           <Button type="submit" size="icon" disabled={isPending || !input.trim()}>
             <Send className="h-4 w-4" />
@@ -193,7 +209,7 @@ export function ChatWidget() {
           <Label htmlFor="message">Message</Label>
           <Input id="message" value={input} onChange={(e) => setInput(e.target.value)} required placeholder="How can we help?" />
         </div>
-        <Button type="submit" className="w-full" disabled={isPending}>Start Chat</Button>
+        <Button type="submit" className="w-full" disabled={isPending || !name || !email || !input}>Start Chat</Button>
       </div>
     </form>
   );
@@ -218,7 +234,7 @@ export function ChatWidget() {
           <X className="h-4 w-4" />
         </Button>
       </CardHeader>
-      {conversation ? <ChatConversation /> : <StartConversationForm />}
+      {isNewConversation ? <StartConversationForm /> : <ChatConversation />}
     </Card>
   );
 }
