@@ -57,14 +57,14 @@ export const Header = () => {
                   pathname.startsWith(link.href) ? 'text-primary font-semibold' : 'text-foreground/80')}>
                   {link.name}
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="bg-primary text-primary-foreground">
+                <DropdownMenuContent>
                   {serviceDropdown.map((group, index) => (
                     <div key={group.heading}>
                       {index > 0 && <DropdownMenuSeparator />}
                       <DropdownMenuLabel>{group.heading}</DropdownMenuLabel>
                       {group.links.map((item) => (
                         <DropdownMenuItem key={item.name} asChild>
-                          <Link href={item.href} className="hover:text-primary focus:text-primary">{item.name}</Link>
+                          <Link href={item.href}>{item.name}</Link>
                         </DropdownMenuItem>
                       ))}
                     </div>
