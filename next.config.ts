@@ -51,6 +51,10 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 't3.ftcdn.net',
+      },
+      {
+        protocol: 'https',
+        hostname: 'media.licdn.com',
       }
     ],
   },
