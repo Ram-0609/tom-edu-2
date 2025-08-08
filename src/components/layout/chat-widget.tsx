@@ -135,7 +135,7 @@ export function ChatWidget() {
 
   const handleStartConversation = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name || !email || !input || !conversationId) return;
+    if (!name || !email || !input || !conversationId || isPending) return;
 
     const userMessageContent = input;
     setInput('');
@@ -145,12 +145,11 @@ export function ChatWidget() {
       const conversationRef = doc(db, 'conversations', conversationId);
       await setDoc(conversationRef, { name, email, createdAt: serverTimestamp() });
       
-      // 2. Add user's first message to the optimistic state and firestore
+      // 2. Add user's first message to firestore
       const userMessage: Message = { role: 'user', content: userMessageContent };
-      setMessages([userMessage]);
       await addMessageToFirestore(userMessage);
 
-      // 3. Get bot reply
+      // 3. Get bot reply (the listener will pick up both user and bot messages)
       await handleBotReply(userMessageContent, [userMessage]);
     });
   };
@@ -195,7 +194,7 @@ export function ChatWidget() {
                 {message.content}
               </div>
             ))}
-             {isPending && (
+             {isPending && messages[messages.length -1]?.role === 'user' && (
               <div className="flex items-center justify-start">
                 <div className="flex space-x-1 p-2 rounded-lg bg-muted">
                     <span className="h-2 w-2 rounded-full bg-foreground/50 animate-pulse"></span>
