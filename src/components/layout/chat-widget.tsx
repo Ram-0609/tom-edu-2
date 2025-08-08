@@ -1,3 +1,4 @@
+
 'use client';
 
 import { customerSupportChatbot } from '@/ai/flows/customer-support-chatbot';
@@ -46,6 +47,7 @@ export function ChatWidget() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const viewportRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const [isNewConversation, setIsNewConversation] = useState(false);
 
   useEffect(() => {
@@ -57,7 +59,10 @@ export function ChatWidget() {
       const conversationRef = doc(db, 'conversations', convId);
       const unsubConv = onSnapshot(conversationRef, (docSnap) => {
         if (docSnap.exists()) {
-          setConversation({ id: docSnap.id, ...docSnap.data() } as Conversation);
+          const convData = { id: docSnap.id, ...docSnap.data() } as Conversation;
+          setConversation(convData);
+          setName(convData.name || '');
+          setEmail(convData.email || '');
           setIsNewConversation(false);
         } else {
           // Conversation doesn't exist in Firestore yet
@@ -88,8 +93,8 @@ export function ChatWidget() {
       viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
     }
   }, [messages, isPending]);
-  
-  const addMessage = async (message: Message) => {
+
+  const addMessage = async (message: Omit<Message, 'createdAt'>) => {
       if (!conversationId) return;
       await addDoc(collection(db, 'conversations', conversationId, 'messages'), {
         ...message,
@@ -101,32 +106,53 @@ export function ChatWidget() {
     e.preventDefault();
     if (!name || !email || !input || !conversationId) return;
 
-    // Create the conversation document in Firestore
-    const conversationRef = doc(db, 'conversations', conversationId);
-    const newConversationData = { name, email, createdAt: serverTimestamp() };
-    await setDoc(conversationRef, newConversationData);
-    setConversation({ id: conversationId, ...newConversationData });
-    setIsNewConversation(false);
+    startTransition(async () => {
+        const conversationRef = doc(db, 'conversations', conversationId);
+        const newConversationData = { name, email, createdAt: serverTimestamp() };
+        await setDoc(conversationRef, newConversationData);
+        
+        const currentInput = input;
+        setInput('');
 
-    // Send the initial message
-    await handleSendMessage(input);
+        const userMessage: Message = { role: 'user', content: currentInput, createdAt: new Date() };
+        setMessages([userMessage]);
+        
+        await addMessage(userMessage);
+
+        const result = await customerSupportChatbot({
+            name,
+            email,
+            message: currentInput,
+            conversationHistory: [],
+        });
+
+        if (result.response) {
+            const modelMessage: Message = { role: 'model', content: result.response };
+            await addMessage(modelMessage);
+        }
+        inputRef.current?.focus();
+    });
   };
+  
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const messageContent = input.trim();
+    if (!messageContent || !conversationId) return;
 
-  const handleSendMessage = async (messageContent: string) => {
-     if (!messageContent.trim() || !conversationId) return;
+    setInput('');
 
-    const userMessage: Message = { role: 'user', content: messageContent };
-    
-    // Add user message to Firestore
-    await addMessage(userMessage);
+    const userMessage: Message = { role: 'user', content: messageContent, createdAt: new Date() };
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
 
     startTransition(async () => {
-      // The `messages` state might not be updated yet, so we construct history manually
-       const chatHistory = [...messages, userMessage].map(m => ({
+      await addMessage(userMessage);
+      
+      const chatHistory = newMessages.map(m => ({
         role: m.role,
         content: m.content
       }));
-
+      
       const result = await customerSupportChatbot({
         name: conversation?.name || name,
         email: conversation?.email || email,
@@ -139,13 +165,6 @@ export function ChatWidget() {
         await addMessage(modelMessage);
       }
     });
-  };
-
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    const currentInput = input;
-    setInput('');
-    await handleSendMessage(currentInput);
   };
   
   const ChatConversation = () => (
@@ -181,10 +200,12 @@ export function ChatWidget() {
       <CardFooter>
         <form onSubmit={handleSubmit} className="flex w-full items-center space-x-2">
           <Input
+            ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type a message..."
             disabled={isPending}
+            autoFocus
           />
           <Button type="submit" size="icon" disabled={isPending || !input.trim()}>
             <Send className="h-4 w-4" />
