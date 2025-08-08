@@ -45,15 +45,15 @@ export function Footer() {
               <Input type="email" placeholder="Enter your email" className="flex-grow" />
               <Button type="submit" className="bg-accent hover:bg-accent/90">Subscribe</Button>
             </form>
+            <div className="flex gap-4 mt-4">
+              <Link href="https://twitter.com" target="_blank" rel="noopener noreferrer"><Twitter className="h-5 w-5 text-muted-foreground hover:text-primary" /></Link>
+              <Link href="https://facebook.com" target="_blank" rel="noopener noreferrer"><Facebook className="h-5 w-5 text-muted-foreground hover:text-primary" /></Link>
+              <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><Linkedin className="h-5 w-5 text-muted-foreground hover:text-primary" /></Link>
+            </div>
           </div>
         </div>
-        <div className="mt-8 border-t pt-8 flex flex-col sm:flex-row justify-center items-center">
+        <div className="mt-8 border-t pt-8 flex justify-center items-center">
           <p className="text-sm text-muted-foreground text-center">&copy; {new Date().getFullYear()} Total Outsource Management. All rights reserved.</p>
-          <div className="flex gap-4 mt-4 sm:mt-0 sm:ml-4">
-            <Link href="https://twitter.com" target="_blank" rel="noopener noreferrer"><Twitter className="h-5 w-5 text-muted-foreground hover:text-primary" /></Link>
-            <Link href="https://facebook.com" target="_blank" rel="noopener noreferrer"><Facebook className="h-5 w-5 text-muted-foreground hover:text-primary" /></Link>
-            <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><Linkedin className="h-5 w-5 text-muted-foreground hover:text-primary" /></Link>
-          </div>
         </div>
       </div>
     </footer>
