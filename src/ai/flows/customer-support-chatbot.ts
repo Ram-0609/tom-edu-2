@@ -48,11 +48,7 @@ Based on the conversation history and the user's message, provide a concise and 
 
 Here is the conversation history:
 {{#each conversationHistory}}
-  {{#if (eq role "user")}}
-  User: {{content}}
-  {{else}}
-  Assistant: {{content}}
-  {{/if}}
+  {{role}}: {{content}}
 {{/each}}
 
 User: {{message}}
