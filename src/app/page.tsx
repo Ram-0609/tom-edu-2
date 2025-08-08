@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { services, courses, whyChooseUs, blogPosts } from '@/lib/constants';
-import { ArrowRight, GraduationCap } from 'lucide-react';
+import { ArrowRight, GraduationCap, LifeBuoy, Rocket } from 'lucide-react';
 import React from 'react';
 import {
   Carousel,
@@ -178,30 +178,31 @@ export default function Home() {
             Why Choose Us
           </h2>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Card>
-              <CardHeader>
-                <CardTitle className="font-headline">
-                  {whyChooseUs.mission.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  {whyChooseUs.mission.content}
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle className="font-headline">
-                  {whyChooseUs.support.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">
-                  {whyChooseUs.support.content}
-                </p>
-              </CardContent>
-            </Card>
+            {[whyChooseUs.mission, whyChooseUs.support].map((item, index) => (
+              <Card key={item.title} className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300">
+                 <div className="relative aspect-video w-full">
+                    <Image
+                        src={item.imageUrl}
+                        alt={item.title}
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-110"
+                        data-ai-hint={item.imageHint}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                 </div>
+                 <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white bg-black/40 group-hover:bg-black/60 transition-colors duration-300">
+                    <div className="mb-4 text-primary bg-white/10 p-3 rounded-full">
+                        {index === 0 ? <Rocket className="h-10 w-10"/> : <LifeBuoy className="h-10 w-10"/> }
+                    </div>
+                    <CardTitle className="font-headline text-2xl font-bold">
+                      {item.title}
+                    </CardTitle>
+                    <p className="mt-4 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-h-0 group-hover:max-h-40 overflow-hidden">
+                      {item.content}
+                    </p>
+                 </div>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -257,3 +258,5 @@ export default function Home() {
     </>
   );
 }
+
+    

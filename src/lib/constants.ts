@@ -1,4 +1,5 @@
 
+
 export const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
@@ -226,11 +227,15 @@ export const courses = [
 export const whyChooseUs = {
     mission: {
         title: 'Our Mission and Goals',
-        content: 'Our mission is to bridge the gap between academia and industry by providing practical, hands-on training and real-world development services. We aim to empower individuals and businesses with the skills and solutions they need to thrive in the digital age.'
+        content: 'Our mission is to bridge the gap between academia and industry by providing practical, hands-on training and real-world development services. We aim to empower individuals and businesses with the skills and solutions they need to thrive in the digital age.',
+        imageUrl: 'https://images.unsplash.com/photo-1573496774435-6435fd2897f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMG1pc3Npb258ZW58MHx8fHwxNzU0Mzk4MDY3fDA&ixlib=rb-4.1.0&q=80&w=1080',
+        imageHint: 'business mission'
     },
     support: {
         title: 'Support and Services Provided',
-        content: 'We offer comprehensive support to our students and clients, including career counseling, placement assistance, and ongoing technical support for our projects. Our dedicated team is committed to ensuring your success and satisfaction every step of the way.'
+        content: 'We offer comprehensive support to our students and clients, including career counseling, placement assistance, and ongoing technical support for our projects. Our dedicated team is committed to ensuring your success and satisfaction every step of the way.',
+        imageUrl: 'https://images.unsplash.com/photo-1573497491208-6b1acb260507?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXBwb3J0JTIwc2VydmljZXN8ZW58MHx8fHwxNzU0Mzk4MDk1fDA&ixlib=rb-4.1.0&q=80&w=1080',
+        imageHint: 'support services'
     }
 };
 
@@ -278,3 +283,5 @@ export const blogPosts = [
     content: `<p>When starting a career in software development, one of the biggest decisions you’ll face is whether to become a full stack developer or specialize in a specific area like frontend, backend, or database development. A full stack developer is skilled in both frontend (user interface) and backend (server-side) technologies, offering a broad understanding of the entire development process. This path is ideal for those who enjoy working on multiple layers of an application, solving a variety of problems, and contributing to every phase of a project. Full stack developers are especially valuable in startups or small teams where versatility is key.</p><p>On the other hand, specialization allows you to deeply focus on one domain, such as crafting elegant and responsive interfaces (frontend), building powerful and scalable server logic (backend), or managing data with efficiency and security (database/DevOps). Specializing helps you become an expert in your chosen field, making you highly desirable for roles in larger companies where deep technical knowledge is needed.</p><p>While full stack developers gain flexibility and broader job opportunities, specialists often earn more in their niche due to their expertise. Ultimately, the right path depends on your interests, career goals, and preferred work style. If you love variety and rapid learning, full stack may be for you. If you enjoy mastering one craft and solving complex domain-specific challenges, specialization could be your best route. Whichever you choose, both paths offer exciting opportunities in today’s fast-evolving tech industry.</p>`
   },
 ];
+
+    
