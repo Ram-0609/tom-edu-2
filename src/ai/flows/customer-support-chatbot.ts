@@ -57,6 +57,9 @@ Here is the conversation history:
 
 User: {{message}}
 Assistant: `,
+  config: {
+    model: 'googleai/gemini-1.5-flash',
+  }
 });
 
 const customerSupportChatbotFlow = ai.defineFlow(
