@@ -10,14 +10,23 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
+import Autoplay from 'embla-carousel-autoplay';
+import React from 'react';
 
 const CourseCarousel = () => {
+  const plugin = React.useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: true, playOnInit: true, direction: 'rtl' })
+  );
+
   return (
     <Carousel
       opts={{
         align: 'start',
         loop: true,
       }}
+      plugins={[plugin.current]}
+      onMouseEnter={plugin.current.stop}
+      onMouseLeave={plugin.current.reset}
       className="w-full"
     >
       <CarouselContent>
