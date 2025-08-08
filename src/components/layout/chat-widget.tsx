@@ -11,14 +11,14 @@ import { cn } from '@/lib/utils';
 import { MessageCircle, Send, X } from 'lucide-react';
 import { FormEvent, useEffect, useRef, useState, useTransition } from 'react';
 import { db } from '@/lib/firebase';
-import { collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, getDoc, setDoc } from 'firebase/firestore';
+import { collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, getDoc, setDoc, Timestamp } from 'firebase/firestore';
 import { v4 as uuidv4 } from 'uuid';
 
 type Message = {
   id?: string;
   role: 'user' | 'model';
   content: string;
-  createdAt?: any;
+  createdAt?: Timestamp;
 };
 
 type Conversation = {
@@ -29,6 +29,7 @@ type Conversation = {
 };
 
 const getOrSetConversationId = () => {
+  if (typeof window === 'undefined') return null;
   let conversationId = localStorage.getItem('conversationId');
   if (!conversationId) {
     conversationId = uuidv4();
@@ -51,130 +52,142 @@ export function ChatWidget() {
   const [isNewConversation, setIsNewConversation] = useState(false);
 
   useEffect(() => {
-    // Only run this when the widget is opened.
-    if (open) {
-      const convId = getOrSetConversationId();
-      setConversationId(convId);
-      
-      const conversationRef = doc(db, 'conversations', convId);
-      const unsubConv = onSnapshot(conversationRef, (docSnap) => {
-        if (docSnap.exists()) {
-          const convData = { id: docSnap.id, ...docSnap.data() } as Conversation;
-          setConversation(convData);
-          setName(convData.name || '');
-          setEmail(convData.email || '');
-          setIsNewConversation(false);
-        } else {
-          // Conversation doesn't exist in Firestore yet
-          setConversation(null);
-          setIsNewConversation(true);
-        }
-      });
-
-      const q = query(collection(db, 'conversations', convId, 'messages'), orderBy('createdAt', 'asc'));
-      const unsubMessages = onSnapshot(q, (querySnapshot) => {
-        const msgs: Message[] = [];
-        querySnapshot.forEach((doc) => {
-          msgs.push({ id: doc.id, ...doc.data() } as Message);
-        });
-        setMessages(msgs);
-      });
-
-      return () => {
-        unsubConv();
-        unsubMessages();
-      };
+    if (open && !conversationId) {
+      setConversationId(getOrSetConversationId());
     }
-  }, [open]);
+  }, [open, conversationId]);
 
   useEffect(() => {
-    // Auto-scroll to bottom
+    if (!open || !conversationId) return;
+
+    const conversationRef = doc(db, 'conversations', conversationId);
+    const unsubConv = onSnapshot(conversationRef, (docSnap) => {
+      if (docSnap.exists()) {
+        const convData = { id: docSnap.id, ...docSnap.data() } as Conversation;
+        setConversation(convData);
+        setName(convData.name || '');
+        setEmail(convData.email || '');
+        setIsNewConversation(false);
+      } else {
+        setConversation(null);
+        setIsNewConversation(true);
+        setMessages([]); // Clear messages for new conversation
+      }
+    });
+
+    const q = query(collection(db, 'conversations', conversationId, 'messages'), orderBy('createdAt', 'asc'));
+    const unsubMessages = onSnapshot(q, (querySnapshot) => {
+      const msgs: Message[] = [];
+      querySnapshot.forEach((doc) => {
+        msgs.push({ id: doc.id, ...doc.data() } as Message);
+      });
+      setMessages(msgs);
+    }, (error) => {
+        console.error("Error fetching messages:", error);
+    });
+
+    return () => {
+      unsubConv();
+      unsubMessages();
+    };
+  }, [open, conversationId]);
+
+  useEffect(() => {
     if (viewportRef.current) {
       viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
     }
   }, [messages, isPending]);
 
-  const addMessage = async (message: Omit<Message, 'createdAt'>) => {
-      if (!conversationId) return;
+  const addMessageToFirestore = async (message: Omit<Message, 'id' | 'createdAt'>) => {
+    if (!conversationId) {
+      console.error("Cannot add message, conversationId is not set.");
+      return;
+    }
+    try {
       await addDoc(collection(db, 'conversations', conversationId, 'messages'), {
         ...message,
         createdAt: serverTimestamp(),
       });
+    } catch (error) {
+      console.error("Failed to write message to Firebase:", error);
+    }
   };
 
   const handleStartConversation = async (e: FormEvent) => {
     e.preventDefault();
     if (!name || !email || !input || !conversationId) return;
 
+    const currentInput = input;
+    setInput('');
+
     startTransition(async () => {
+      try {
         const conversationRef = doc(db, 'conversations', conversationId);
         const newConversationData = { name, email, createdAt: serverTimestamp() };
         await setDoc(conversationRef, newConversationData);
-        setConversation({ id: conversationId, ...newConversationData });
+        
         setIsNewConversation(false);
+
+        await addMessageToFirestore({ role: 'user', content: currentInput });
         
-        const currentInput = input;
-        setInput('');
-
-        const userMessage: Message = { role: 'user', content: currentInput, createdAt: new Date() };
-        
-        // Optimistically update UI
-        setMessages([userMessage]);
-
-        await addMessage(userMessage);
-
         const result = await customerSupportChatbot({
-            name,
-            email,
-            message: currentInput,
-            conversationHistory: [],
+          name,
+          email,
+          message: currentInput,
+          conversationHistory: [], 
         });
 
         if (result.response) {
-            const modelMessage: Message = { role: 'model', content: result.response };
-            await addMessage(modelMessage);
+          await addMessageToFirestore({ role: 'model', content: result.response });
         }
-        inputRef.current?.focus();
+      } catch (error) {
+          console.error("Error starting conversation:", error);
+      }
     });
   };
   
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const messageContent = input.trim();
-    if (!messageContent || !conversationId) return;
-    
-    const userMessage: Message = { role: 'user', content: messageContent, createdAt: new Date() };
-    const newMessages = [...messages, userMessage];
+    if (!messageContent || !conversationId || isPending) return;
 
-    // Optimistic UI update
-    setMessages(newMessages);
+    const userMessage: Message = { role: 'user', content: messageContent };
+    
+    // Note: The listener will add the message to the state.
+    // We can do an optimistic update here if needed, but the listener is usually fast enough.
+    // setMessages(prev => [...prev, userMessage]); 
+    
     setInput('');
 
     startTransition(async () => {
-      await addMessage({ role: 'user', content: messageContent });
-      
-      const chatHistory = newMessages.map(m => ({
-        role: m.role,
-        content: m.content
-      }));
-      
-      const result = await customerSupportChatbot({
-        name: conversation?.name || name,
-        email: conversation?.email || email,
-        message: messageContent,
-        conversationHistory: chatHistory,
-      });
+        try {
+            await addMessageToFirestore(userMessage);
 
-      if (result.response) {
-        const modelMessage: Message = { role: 'model', content: result.response };
-        await addMessage(modelMessage);
-      }
+            // Let the listener update the state, but we need the current history for the AI
+            const currentChatHistory = [...messages, userMessage].map(m => ({
+                role: m.role,
+                content: m.content
+            }));
+            
+            const result = await customerSupportChatbot({
+                name: conversation?.name || name,
+                email: conversation?.email || email,
+                message: messageContent,
+                conversationHistory: currentChatHistory,
+            });
+
+            if (result.response) {
+                await addMessageToFirestore({ role: 'model', content: result.response });
+            }
+        } catch(error) {
+            console.error("Error in chat submission:", error);
+        }
     });
   };
   
   const ChatConversation = () => (
     <>
-      <CardContent className="flex-grow overflow-hidden">
+      <CardContent className="flex-grow overflow-hidden p-4">
         <ScrollArea className="h-full pr-4" viewportRef={viewportRef}>
           <div className="space-y-4">
             {messages.map((message, index) => (
@@ -202,7 +215,7 @@ export function ChatWidget() {
           </div>
         </ScrollArea>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="p-4 border-t">
         <form onSubmit={handleSubmit} className="flex w-full items-center space-x-2">
           <Input
             ref={inputRef}
@@ -254,8 +267,8 @@ export function ChatWidget() {
 
   return (
     <Card className="fixed bottom-4 right-4 w-80 h-[28rem] flex flex-col shadow-lg z-50">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="font-headline">Customer Support</CardTitle>
+      <CardHeader className="flex flex-row items-center justify-between p-4 border-b">
+        <CardTitle className="font-headline text-lg">Customer Support</CardTitle>
         <Button variant="ghost" size="icon" onClick={() => setOpen(false)}>
           <X className="h-4 w-4" />
         </Button>
