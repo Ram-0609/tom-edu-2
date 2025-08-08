@@ -191,9 +191,6 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                  </div>
                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white bg-black/40 group-hover:bg-black/60 transition-colors duration-300">
-                    <div className="mb-4 text-primary bg-white/10 p-3 rounded-full">
-                        {index === 0 ? <Rocket className="h-10 w-10"/> : <LifeBuoy className="h-10 w-10"/> }
-                    </div>
                     <CardTitle className="font-headline text-2xl font-bold">
                       {item.title}
                     </CardTitle>
@@ -258,5 +255,3 @@ export default function Home() {
     </>
   );
 }
-
-    
