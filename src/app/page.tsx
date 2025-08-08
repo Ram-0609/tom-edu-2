@@ -28,7 +28,7 @@ const CourseCarousel3D = () => {
 
   return (
     <div className="relative w-full h-[500px] flex items-center justify-center perspective-1000">
-      <div className="absolute w-full h-full transform-style-3d" ref={carouselRef}>
+      <div className="absolute w-[320px] h-[400px] transform-style-3d" ref={carouselRef}>
         {courses.map((course, index) => {
           const offset = index - activeIndex;
           const isVisible = Math.abs(offset) <= 2;
@@ -52,7 +52,7 @@ const CourseCarousel3D = () => {
           return (
             <div
               key={course.name}
-              className="absolute w-[320px] h-[400px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-500 ease-in-out backface-hidden"
+              className="absolute w-full h-full transition-transform duration-500 ease-in-out backface-hidden"
               style={{
                 transform: getTransform(),
                 opacity: getOpacity(),
@@ -112,8 +112,8 @@ export default function Home() {
             <Button asChild size="lg" variant="outline" className="border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors text-lg px-8 py-6">
               <Link href="/course">Explore Courses</Link>
             </Button>
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground transition-colors text-lg px-8 py-6">
-              <Link href="/contact">Get a Quote</Link>
+            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-primary-foreground transition-colors text-lg px-8 py-6">
+              <Link href="/contact#quote">Get a Quote</Link>
             </Button>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogPosts.slice(0, 3).map((post) => (
               <Card key={post.title} className="overflow-hidden group">
-                <Link href={`/blog/${post.title.toLowerCase().replace(/[^a-z0-9\\s-]/g, "").replace(/\\s+/g, '-')}`}>
+                <Link href={`/blog/${post.slug}`}>
                   <div className="overflow-hidden">
                     <Image
                       src={post.imageUrl}
@@ -207,7 +207,7 @@ export default function Home() {
                 </Link>
                 <CardContent className="p-6">
                   <h3 className="font-headline text-lg font-semibold mb-2">
-                     <Link href={`/blog/${post.title.toLowerCase().replace(/[^a-z0-9\\s-]/g, "").replace(/\\s+/g, '-')}`} className="hover:text-primary transition-colors">{post.title}</Link>
+                     <Link href={`/blog/${post.slug}`} className="hover:text-primary transition-colors">{post.title}</Link>
                   </h3>
                   <p className="text-sm text-muted-foreground mb-4">
                     By {post.author} on {post.date}
