@@ -110,13 +110,17 @@ export function ChatWidget() {
         const conversationRef = doc(db, 'conversations', conversationId);
         const newConversationData = { name, email, createdAt: serverTimestamp() };
         await setDoc(conversationRef, newConversationData);
+        setConversation({ id: conversationId, ...newConversationData });
+        setIsNewConversation(false);
         
         const currentInput = input;
         setInput('');
 
         const userMessage: Message = { role: 'user', content: currentInput, createdAt: new Date() };
-        setMessages([userMessage]);
         
+        // Optimistically update UI
+        setMessages([userMessage]);
+
         await addMessage(userMessage);
 
         const result = await customerSupportChatbot({
@@ -138,15 +142,16 @@ export function ChatWidget() {
     e.preventDefault();
     const messageContent = input.trim();
     if (!messageContent || !conversationId) return;
-
-    setInput('');
-
+    
     const userMessage: Message = { role: 'user', content: messageContent, createdAt: new Date() };
     const newMessages = [...messages, userMessage];
+
+    // Optimistic UI update
     setMessages(newMessages);
+    setInput('');
 
     startTransition(async () => {
-      await addMessage(userMessage);
+      await addMessage({ role: 'user', content: messageContent });
       
       const chatHistory = newMessages.map(m => ({
         role: m.role,
