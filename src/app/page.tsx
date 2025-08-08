@@ -191,6 +191,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                  </div>
                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white bg-black/40 group-hover:bg-black/60 transition-colors duration-300">
+                    <h3 className="font-headline text-2xl font-bold text-white">{index === 0 ? "Our Mission and Our Vision" : item.title}</h3>
                     <p className="mt-4 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-h-0 group-hover:max-h-40 overflow-hidden">
                       {item.content}
                     </p>
