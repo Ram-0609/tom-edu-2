@@ -47,9 +47,15 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'video-previews.elements.envatousercontent.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 't3.ftcdn.net',
       }
     ],
   },
 };
 
 export default nextConfig;
+
+    

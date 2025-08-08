@@ -1,3 +1,4 @@
+
 export const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
@@ -128,7 +129,7 @@ export const courses = [
     highlights: ['Live Projects', 'Expert Mentors', 'Certification'],
     keyFeatures: ['Code Reviews', 'Career Support', 'Flexible Schedule'],
     whatYouWillLearn: ['Building modern web UIs', 'State management with Redux', 'Consuming REST APIs'],
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://t3.ftcdn.net/jpg/02/54/33/36/360_F_254333618_CGCoQkXnCv37gi6vfw8i1zD6PV1IS0pV.jpg',
     imageHint: 'frontend code'
   },
   {
@@ -140,7 +141,7 @@ export const courses = [
     highlights: ['End-to-end Project', 'Comprehensive Curriculum', 'Job Assistance'],
     keyFeatures: ['Full-stack Application', 'DevOps basics', 'Portfolio Building'],
     whatYouWillLearn: ['Creating complete web applications', 'API design and development', 'Database management'],
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
     imageHint: 'server architecture'
   },
   {
@@ -152,7 +153,7 @@ export const courses = [
     highlights: ['Real-world projects', 'Mentorship', 'Certification'],
     keyFeatures: ['Practical skills', 'Project-based learning', 'Community access'],
     whatYouWillLearn: ['How to build a full-featured web application', 'Database design', 'Deployment strategies'],
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
     imageHint: 'web design'
   },
   {
@@ -164,7 +165,7 @@ export const courses = [
     highlights: ['Cutting-edge skills', 'Hands-on practice', 'Expert-led sessions'],
     keyFeatures: ['Practical examples', 'Use-case exploration', 'Small class size'],
     whatYouWillLearn: ['Crafting effective prompts', 'Optimizing AI responses', 'Integrating AI into workflows'],
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
     imageHint: 'ai prompt'
   },
   {
@@ -176,7 +177,7 @@ export const courses = [
     highlights: ['Google Technology', 'Rapid Development', 'Scalable solutions'],
     keyFeatures: ['Serverless architecture', 'Real-time data sync', 'Full app lifecycle management'],
     whatYouWillLearn: ['Building serverless apps', 'Implementing secure user authentication', 'Automating backend logic'],
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
     imageHint: 'firebase logo'
   },
   {
@@ -188,7 +189,7 @@ export const courses = [
     highlights: ['Official Google curriculum', 'Build a portfolio app', 'Career guidance'],
     keyFeatures: ['Modern development practices', 'Hands-on coding', 'Expert instructors'],
     whatYouWillLearn: ['Building native Android apps from scratch', 'Implementing modern UI/UX', 'Publishing and maintaining apps'],
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
     imageHint: 'android development'
   },
   {
@@ -200,7 +201,7 @@ export const courses = [
     highlights: ['Apple\'s latest technologies', 'Project-based learning', 'Portfolio development'],
     keyFeatures: ['Focus on design principles', 'Code quality and best practices', 'Small batch sizes'],
     whatYouWillLearn: ['Developing native iOS and iPadOS apps', 'Using Apple\'s frameworks effectively', 'The app submission process'],
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
     imageHint: 'ios development'
   },
   {
@@ -212,7 +213,7 @@ export const courses = [
     highlights: ['Personalized content', 'Flexible scheduling', 'Experienced trainers'],
     keyFeatures: ['Addresses specific skill gaps', 'Improves team productivity', 'Hands-on workshops'],
     whatYouWillLearn: ['Proficiency in specific tools/technologies', 'Best practices for your tech stack', 'Improved team collaboration'],
-    imageUrl: 'https://placehold.co/600x400.png',
+    imageUrl: 'https://c4.wallpaperflare.com/wallpaper/410/867/750/vector-forest-sunset-forest-sunset-forest-wallpaper-preview.jpg',
     imageHint: 'corporate training'
   },
 ];
@@ -271,3 +272,5 @@ export const blogPosts = [
     content: `<p>When starting a career in software development, one of the biggest decisions you’ll face is whether to become a full stack developer or specialize in a specific area like frontend, backend, or database development. A full stack developer is skilled in both frontend (user interface) and backend (server-side) technologies, offering a broad understanding of the entire development process. This path is ideal for those who enjoy working on multiple layers of an application, solving a variety of problems, and contributing to every phase of a project. Full stack developers are especially valuable in startups or small teams where versatility is key.</p><p>On the other hand, specialization allows you to deeply focus on one domain, such as crafting elegant and responsive interfaces (frontend), building powerful and scalable server logic (backend), or managing data with efficiency and security (database/DevOps). Specializing helps you become an expert in your chosen field, making you highly desirable for roles in larger companies where deep technical knowledge is needed.</p><p>While full stack developers gain flexibility and broader job opportunities, specialists often earn more in their niche due to their expertise. Ultimately, the right path depends on your interests, career goals, and preferred work style. If you love variety and rapid learning, full stack may be for you. If you enjoy mastering one craft and solving complex domain-specific challenges, specialization could be your best route. Whichever you choose, both paths offer exciting opportunities in today’s fast-evolving tech industry.</p>`
   },
 ];
+
+    
