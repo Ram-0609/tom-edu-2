@@ -7,10 +7,10 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { MessageCircle, Send, X } from 'lucide-react';
-import { FormEvent, useRef, useState, useTransition } from 'react';
+import { FormEvent, useEffect, useRef, useState, useTransition } from 'react';
 
 type Message = {
-  role: 'user' | 'assistant';
+  role: 'user' | 'model';
   content: string;
 };
 
@@ -20,18 +20,26 @@ export function ChatWidget() {
   const [input, setInput] = useState('');
   const [isPending, startTransition] = useTransition();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (viewportRef.current) {
+      viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
+    }
+  }, [messages, isPending]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!input) return;
     const userMessage: Message = { role: 'user', content: input };
-    setMessages((prev) => [...prev, userMessage]);
+    const newMessages: Message[] = [...messages, userMessage];
+    setMessages(newMessages);
     setInput('');
 
     startTransition(async () => {
-      const chatHistory = messages.map((m) => ({
-        role: m.role as 'user' | 'assistant',
-        content: m.content,
+      const chatHistory = newMessages.slice(0, -1).map(m => ({
+        role: m.role,
+        content: m.content
       }));
 
       const result = await customerSupportChatbot({
@@ -40,24 +48,15 @@ export function ChatWidget() {
       });
 
       if (result.response) {
-        setMessages((prev) => [...prev, { role: 'assistant', content: result.response }]);
+        setMessages((prev) => [...prev, { role: 'model', content: result.response }]);
       }
-      
-      setTimeout(() => {
-        if(scrollAreaRef.current) {
-          scrollAreaRef.current.scrollTo({
-            top: scrollAreaRef.current.scrollHeight,
-            behavior: 'smooth'
-          })
-        }
-      }, 100);
     });
   };
 
   if (!open) {
     return (
       <Button
-        className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg"
+        className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg z-50"
         onClick={() => setOpen(true)}
         aria-label="Open chat"
       >
@@ -75,7 +74,7 @@ export function ChatWidget() {
         </Button>
       </CardHeader>
       <CardContent className="flex-grow overflow-hidden">
-        <ScrollArea className="h-full pr-4" ref={scrollAreaRef}>
+        <ScrollArea className="h-full pr-4" viewportRef={viewportRef}>
           <div className="space-y-4">
             {messages.map((message, index) => (
               <div
