@@ -98,15 +98,12 @@ const CourseCarousel = () => {
       </Carousel>
       <div className="py-2 mt-4 flex justify-center items-center gap-2">
         {Array.from({ length: count }).map((_, index) => (
-           <Button
+           <button
             key={index}
-            variant="outline"
-            size="icon"
-            className={cn("h-8 w-8 rounded-full", current === index + 1 ? 'bg-primary text-primary-foreground' : 'bg-transparent')}
+            className={cn("h-2 w-2 rounded-full transition-colors", current === index + 1 ? 'bg-primary' : 'bg-muted-foreground/50 hover:bg-muted-foreground')}
             onClick={() => scrollTo(index)}
-          >
-            {index + 1}
-          </Button>
+            aria-label={`Go to slide ${index + 1}`}
+          />
         ))}
       </div>
     </div>
