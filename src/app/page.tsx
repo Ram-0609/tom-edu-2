@@ -7,9 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { services, courses, whyChooseUs, blogPosts } from '@/lib/constants';
 import { ArrowRight, ChevronLeft, ChevronRight, GraduationCap } from 'lucide-react';
 
-const CourseCarousel3D = () => {
-  const [activeIndex, setActiveIndex] = useState(Math.floor(courses.length / 2));
-  const carouselRef = useRef<HTMLDivElement>(null);
+const CourseCarouselFade = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const handleNext = () => {
     setActiveIndex((prevIndex) => (prevIndex + 1) % courses.length);
@@ -24,40 +23,18 @@ const CourseCarousel3D = () => {
       handleNext();
     }, 5000);
     return () => clearInterval(interval);
-  }, [activeIndex]);
+  }, []);
 
   return (
-    <div className="relative w-full h-[500px] flex items-center justify-center perspective-1000">
-      <div className="absolute w-[320px] h-[400px] transform-style-3d" ref={carouselRef}>
-        {courses.map((course, index) => {
-          const offset = index - activeIndex;
-          const isVisible = Math.abs(offset) <= 2;
-          
-          const getTransform = () => {
-            if (offset === 0) {
-              return 'translateX(0) translateZ(0) rotateY(0deg) scale(1)';
-            }
-            const sign = Math.sign(offset);
-            const distance = Math.abs(offset);
-            const translateX = sign * (150 + (distance - 1) * 100);
-            const translateZ = -150 * distance;
-            const rotateY = -sign * 45;
-            const scale = 1 - distance * 0.15;
-            return `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
-          };
-          
-          const getOpacity = () => (offset === 0 ? 1 : (isVisible ? 0.7 : 0));
-          const getZIndex = () => courses.length - Math.abs(offset);
-
-          return (
+    <div className="relative w-full max-w-sm mx-auto h-[400px] flex items-center justify-center">
+      <div className="relative w-full h-full">
+        {courses.map((course, index) => (
             <div
               key={course.name}
-              className="absolute w-full h-full transition-transform duration-500 ease-in-out backface-hidden"
+              className="absolute w-full h-full transition-opacity duration-1000 ease-in-out"
               style={{
-                transform: getTransform(),
-                opacity: getOpacity(),
-                zIndex: getZIndex(),
-                visibility: isVisible ? 'visible' : 'hidden',
+                opacity: index === activeIndex ? 1 : 0,
+                zIndex: index === activeIndex ? 10 : 1,
               }}
             >
               <Card className="h-full w-full flex flex-col shadow-2xl bg-card/80 backdrop-blur-sm border-primary/20">
@@ -73,13 +50,12 @@ const CourseCarousel3D = () => {
                 </CardContent>
               </Card>
             </div>
-          );
-        })}
+        ))}
       </div>
-      <Button variant="outline" size="icon" onClick={handlePrev} className="absolute left-4 z-20 bg-background/50 hover:bg-background/80">
+       <Button variant="outline" size="icon" onClick={handlePrev} className="absolute left-[-50px] z-20 bg-background/50 hover:bg-background/80">
         <ChevronLeft />
       </Button>
-      <Button variant="outline" size="icon" onClick={handleNext} className="absolute right-4 z-20 bg-background/50 hover:bg-background/80">
+      <Button variant="outline" size="icon" onClick={handleNext} className="absolute right-[-50px] z-20 bg-background/50 hover:bg-background/80">
         <ChevronRight />
       </Button>
     </div>
@@ -109,10 +85,10 @@ export default function Home() {
             Your gateway to mastering the latest technologies and advancing your career.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" variant="outline" className="border-white text-white bg-transparent hover:bg-white hover:text-black transition-colors text-lg px-8 py-6">
+            <Button asChild size="lg" className="border-white text-white bg-primary hover:bg-primary/90 transition-colors text-lg px-8 py-6">
               <Link href="/course">Explore Courses</Link>
             </Button>
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-primary-foreground transition-colors text-lg px-8 py-6">
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground transition-colors text-lg px-8 py-6">
               <Link href="/contact#quote">Get a Quote</Link>
             </Button>
           </div>
@@ -151,7 +127,7 @@ export default function Home() {
             Kickstart your career with our industry-leading courses.
           </p>
           <div className="mt-12">
-            <CourseCarousel3D />
+            <CourseCarouselFade />
           </div>
         </div>
       </section>
