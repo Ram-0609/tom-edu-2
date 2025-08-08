@@ -8,43 +8,33 @@ import { services, courses, whyChooseUs, blogPosts } from '@/lib/constants';
 import { ArrowRight, ChevronLeft, ChevronRight, GraduationCap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const CourseCarouselKenBurns = () => {
+const CourseCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [prevIndex, setPrevIndex] = useState<number | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const handleNext = () => {
-    setPrevIndex(activeIndex);
     setActiveIndex((prev) => (prev + 1) % courses.length);
   };
 
   const handlePrev = () => {
-    setPrevIndex(activeIndex);
     setActiveIndex((prev) => (prev - 1 + courses.length) % courses.length);
   };
-  
+
   useEffect(() => {
-    const interval = setInterval(() => {
-      handleNext();
-    }, 5000);
+    const interval = setInterval(handleNext, 5000);
     return () => clearInterval(interval);
-  }, [activeIndex]);
+  }, []);
 
   return (
-    <div className="relative w-full max-w-sm mx-auto h-[400px] flex items-center justify-center overflow-hidden rounded-lg shadow-2xl">
-      <div className="relative w-full h-full">
-        {courses.map((course, index) => (
-          <div
-            key={course.name}
-            className={cn(
-              'absolute w-full h-full bg-card/80 backdrop-blur-sm border-primary/20',
-              'transition-opacity duration-1000 ease-in-out',
-              'animate-ken-burns',
-              index === activeIndex ? 'opacity-100 z-10' : 'opacity-0 z-0',
-              index === prevIndex ? 'z-5' : ''
-            )}
-            style={{ animationDirection: index % 2 === 0 ? 'normal' : 'reverse' }}
-          >
-            <Card className="h-full w-full flex flex-col bg-transparent shadow-none border-none">
+    <div className="relative w-full max-w-sm mx-auto h-[400px] overflow-hidden rounded-lg shadow-2xl">
+      <div
+        ref={carouselRef}
+        className="flex w-full h-full transition-transform duration-500 ease-in-out"
+        style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+      >
+        {courses.map((course) => (
+          <div key={course.name} className="w-full h-full flex-shrink-0">
+            <Card className="h-full w-full flex flex-col bg-card/80 backdrop-blur-sm border-primary/20 shadow-none border-none">
               <CardHeader>
                 <CardTitle className="font-headline text-xl text-center">{course.name}</CardTitle>
               </CardHeader>
@@ -59,16 +49,15 @@ const CourseCarouselKenBurns = () => {
           </div>
         ))}
       </div>
-       <Button variant="outline" size="icon" onClick={handlePrev} className="absolute left-4 z-20 bg-background/50 hover:bg-background/80">
+      <Button variant="outline" size="icon" onClick={handlePrev} className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-background/50 hover:bg-background/80">
         <ChevronLeft />
       </Button>
-      <Button variant="outline" size="icon" onClick={handleNext} className="absolute right-4 z-20 bg-background/50 hover:bg-background/80">
+      <Button variant="outline" size="icon" onClick={handleNext} className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-background/50 hover:bg-background/80">
         <ChevronRight />
       </Button>
     </div>
   );
 };
-
 
 export default function Home() {
   return (
@@ -95,7 +84,7 @@ export default function Home() {
             <Button asChild size="lg" className="border-white text-white bg-primary hover:bg-primary/90 transition-colors text-lg px-8 py-6">
               <Link href="/course">Explore Courses</Link>
             </Button>
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground transition-colors text-lg px-8 py-6">
+            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground transition-colors text-lg px-8 py-6">
               <Link href="/contact#quote">Get a Quote</Link>
             </Button>
           </div>
@@ -134,7 +123,7 @@ export default function Home() {
             Kickstart your career with our industry-leading courses.
           </p>
           <div className="mt-12">
-            <CourseCarouselKenBurns />
+            <CourseCarousel />
           </div>
         </div>
       </section>
@@ -212,5 +201,3 @@ export default function Home() {
     </>
   );
 }
-
-    
