@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { services, courses, whyChooseUs, blogPosts } from '@/lib/constants';
-import { ArrowRight, GraduationCap, LifeBuoy, Rocket } from 'lucide-react';
+import { ArrowRight, GraduationCap, LifeBuoy } from 'lucide-react';
 import React from 'react';
 import {
   Carousel,
@@ -191,9 +191,6 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                  </div>
                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white bg-black/40 group-hover:bg-black/60 transition-colors duration-300">
-                    <CardTitle className="font-headline text-2xl font-bold">
-                      {item.title}
-                    </CardTitle>
                     <p className="mt-4 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-h-0 group-hover:max-h-40 overflow-hidden">
                       {item.content}
                     </p>
