@@ -24,29 +24,28 @@ const CourseCarousel = () => {
         {courses.map((course, index) => (
           <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
             <div className="p-1 h-full">
-              <Card className="h-full flex flex-col bg-card/80 backdrop-blur-sm border-primary/20 overflow-hidden">
-                <CardHeader className='p-0'>
-                  <div className="relative aspect-video w-full">
-                    <Image 
-                      src={course.imageUrl} 
-                      alt={course.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      data-ai-hint={course.imageHint}
-                    />
-                  </div>
-                </CardHeader>
-                <CardContent className="flex-grow flex flex-col items-center justify-center text-center p-6">
-                  <CardTitle className="font-headline text-xl text-center h-12 flex items-center justify-center">
+              <Card className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 h-full">
+                <div className="relative aspect-video w-full h-full">
+                  <Image
+                    src={course.imageUrl}
+                    alt={course.name}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-110"
+                    data-ai-hint={course.imageHint}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                </div>
+                <div className="absolute bottom-0 left-0 p-6">
+                  <h3 className="font-headline text-2xl font-bold text-white">
                     {course.name}
-                  </CardTitle>
-                  <p className="text-sm text-muted-foreground mb-4 h-24 overflow-hidden mt-2">
+                  </h3>
+                   <p className="text-white/80 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-h-0 group-hover:max-h-40 overflow-hidden">
                     {course.about}
                   </p>
-                  <Button asChild>
-                    <Link href="/course">Learn More</Link>
+                   <Button asChild className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300" variant="outline">
+                    <Link href="/course">Learn More <ArrowRight className="ml-2 h-4 w-4" /></Link>
                   </Button>
-                </CardContent>
+                </div>
               </Card>
             </div>
           </CarouselItem>
