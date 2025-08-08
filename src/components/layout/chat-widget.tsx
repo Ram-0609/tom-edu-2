@@ -4,6 +4,7 @@ import { customerSupportChatbot } from '@/ai/flows/customer-support-chatbot';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { MessageCircle, Send, X } from 'lucide-react';
@@ -17,6 +18,13 @@ type Message = {
   role: 'user' | 'model';
   content: string;
   createdAt?: any;
+};
+
+type Conversation = {
+  id: string;
+  name?: string;
+  email?: string;
+  createdAt: any;
 };
 
 const getOrSetConversationId = () => {
@@ -34,6 +42,9 @@ export function ChatWidget() {
   const [input, setInput] = useState('');
   const [isPending, startTransition] = useTransition();
   const [conversationId, setConversationId] = useState<string | null>(null);
+  const [conversation, setConversation] = useState<Conversation | null>(null);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const viewportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,14 +53,17 @@ export function ChatWidget() {
       setConversationId(convId);
       
       const conversationRef = doc(db, 'conversations', convId);
-      getDoc(conversationRef).then(docSnap => {
-        if (!docSnap.exists()) {
-          setDoc(conversationRef, { createdAt: serverTimestamp() });
+      const unsubConv = onSnapshot(conversationRef, (docSnap) => {
+        if (docSnap.exists()) {
+          setConversation({ id: docSnap.id, ...docSnap.data() } as Conversation);
+        } else {
+          // New conversation
+          setConversation(null);
         }
       });
 
       const q = query(collection(db, 'conversations', convId, 'messages'), orderBy('createdAt', 'asc'));
-      const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const unsubMessages = onSnapshot(q, (querySnapshot) => {
         const msgs: Message[] = [];
         querySnapshot.forEach((doc) => {
           msgs.push({ id: doc.id, ...doc.data() } as Message);
@@ -57,7 +71,10 @@ export function ChatWidget() {
         setMessages(msgs);
       });
 
-      return () => unsubscribe();
+      return () => {
+        unsubConv();
+        unsubMessages();
+      };
     }
   }, [open]);
 
@@ -65,7 +82,7 @@ export function ChatWidget() {
     if (viewportRef.current) {
       viewportRef.current.scrollTop = viewportRef.current.scrollHeight;
     }
-  }, [messages, isPending]);
+  }, [messages, isPending, conversation]);
   
   const addMessage = async (message: Message) => {
       if (!conversationId) return;
@@ -75,13 +92,25 @@ export function ChatWidget() {
       });
   };
 
+  const handleStartConversation = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!name || !email || !input || !conversationId) return;
+
+    const conversationRef = doc(db, 'conversations', conversationId);
+    await setDoc(conversationRef, { name, email, createdAt: serverTimestamp() });
+    
+    await handleSubmit(e);
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!input || !conversationId) return;
 
     const userMessage: Message = { role: 'user', content: input };
-    await addMessage(userMessage);
+    const currentInput = input;
     setInput('');
+    
+    await addMessage(userMessage);
 
     startTransition(async () => {
        const chatHistory = messages.map(m => ({
@@ -90,7 +119,9 @@ export function ChatWidget() {
       }));
 
       const result = await customerSupportChatbot({
-        message: input,
+        name: conversation?.name,
+        email: conversation?.email,
+        message: currentInput,
         conversationHistory: chatHistory,
       });
 
@@ -100,27 +131,9 @@ export function ChatWidget() {
       }
     });
   };
-
-  if (!open) {
-    return (
-      <Button
-        className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg z-50"
-        onClick={() => setOpen(true)}
-        aria-label="Open chat"
-      >
-        <MessageCircle className="w-8 h-8" />
-      </Button>
-    );
-  }
-
-  return (
-    <Card className="fixed bottom-4 right-4 w-80 h-[28rem] flex flex-col shadow-lg z-50">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="font-headline">Customer Support</CardTitle>
-        <Button variant="ghost" size="icon" onClick={() => setOpen(false)}>
-          <X className="h-4 w-4" />
-        </Button>
-      </CardHeader>
+  
+  const ChatConversation = () => (
+    <>
       <CardContent className="flex-grow overflow-hidden">
         <ScrollArea className="h-full pr-4" viewportRef={viewportRef}>
           <div className="space-y-4">
@@ -157,11 +170,55 @@ export function ChatWidget() {
             placeholder="Type a message..."
             disabled={isPending || !conversationId}
           />
-          <Button type="submit" size="icon" disabled={isPending || !conversationId}>
+          <Button type="submit" size="icon" disabled={isPending || !input.trim()}>
             <Send className="h-4 w-4" />
           </Button>
         </form>
       </CardFooter>
+    </>
+  );
+
+  const StartConversationForm = () => (
+    <form onSubmit={handleStartConversation} className="p-6 pt-0 h-full flex flex-col justify-center">
+      <div className="space-y-4">
+        <div>
+          <Label htmlFor="name">Name</Label>
+          <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required />
+        </div>
+        <div>
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </div>
+        <div>
+          <Label htmlFor="message">Message</Label>
+          <Input id="message" value={input} onChange={(e) => setInput(e.target.value)} required placeholder="How can we help?" />
+        </div>
+        <Button type="submit" className="w-full" disabled={isPending}>Start Chat</Button>
+      </div>
+    </form>
+  );
+
+  if (!open) {
+    return (
+      <Button
+        className="fixed bottom-4 right-4 rounded-full w-16 h-16 shadow-lg z-50"
+        onClick={() => setOpen(true)}
+        aria-label="Open chat"
+      >
+        <MessageCircle className="w-8 h-8" />
+      </Button>
+    );
+  }
+
+  return (
+    <Card className="fixed bottom-4 right-4 w-80 h-[28rem] flex flex-col shadow-lg z-50">
+      <CardHeader className="flex flex-row items-center justify-between">
+        <CardTitle className="font-headline">Customer Support</CardTitle>
+        <Button variant="ghost" size="icon" onClick={() => setOpen(false)}>
+          <X className="h-4 w-4" />
+        </Button>
+      </CardHeader>
+      {conversation ? <ChatConversation /> : <StartConversationForm />}
     </Card>
   );
 }
