@@ -101,87 +101,79 @@ export function ChatWidget() {
   const addMessageToFirestore = async (message: Omit<Message, 'id' | 'createdAt'>) => {
     if (!conversationId) {
       console.error("Cannot add message, conversationId is not set.");
-      return;
+      return null;
     }
     try {
-      await addDoc(collection(db, 'conversations', conversationId, 'messages'), {
+      const docRef = await addDoc(collection(db, 'conversations', conversationId, 'messages'), {
         ...message,
         createdAt: serverTimestamp(),
       });
+      return docRef;
     } catch (error) {
       console.error("Failed to write message to Firebase:", error);
+      return null;
     }
   };
+  
+  const handleBotReply = async (messageContent: string, currentChatHistory: Message[]) => {
+      try {
+        const result = await customerSupportChatbot({
+            name: conversation?.name || name,
+            email: conversation?.email || email,
+            message: messageContent,
+            conversationHistory: currentChatHistory.map(m => ({role: m.role, content: m.content})),
+        });
+
+        if (result.response) {
+            await addMessageToFirestore({ role: 'model', content: result.response });
+        }
+      } catch(error) {
+          console.error("Error getting bot reply:", error);
+          await addMessageToFirestore({ role: 'model', content: "Something went wrong. Please try again." });
+      }
+  }
 
   const handleStartConversation = async (e: FormEvent) => {
     e.preventDefault();
     if (!name || !email || !input || !conversationId) return;
 
-    const currentInput = input;
+    const userMessageContent = input;
     setInput('');
 
     startTransition(async () => {
-      try {
-        const conversationRef = doc(db, 'conversations', conversationId);
-        const newConversationData = { name, email, createdAt: serverTimestamp() };
-        await setDoc(conversationRef, newConversationData);
-        
-        setIsNewConversation(false);
+      // 1. Create conversation document
+      const conversationRef = doc(db, 'conversations', conversationId);
+      await setDoc(conversationRef, { name, email, createdAt: serverTimestamp() });
+      
+      // 2. Add user's first message to the optimistic state and firestore
+      const userMessage: Message = { role: 'user', content: userMessageContent };
+      setMessages([userMessage]);
+      await addMessageToFirestore(userMessage);
 
-        await addMessageToFirestore({ role: 'user', content: currentInput });
-        
-        const result = await customerSupportChatbot({
-          name,
-          email,
-          message: currentInput,
-          conversationHistory: [], 
-        });
-
-        if (result.response) {
-          await addMessageToFirestore({ role: 'model', content: result.response });
-        }
-      } catch (error) {
-          console.error("Error starting conversation:", error);
-      }
+      // 3. Get bot reply
+      await handleBotReply(userMessageContent, [userMessage]);
     });
   };
   
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const messageContent = input.trim();
-    if (!messageContent || !conversationId || isPending) return;
-
-    const userMessage: Message = { role: 'user', content: messageContent };
-    
-    // Note: The listener will add the message to the state.
-    // We can do an optimistic update here if needed, but the listener is usually fast enough.
-    // setMessages(prev => [...prev, userMessage]); 
+    const userMessageContent = input.trim();
+    if (!userMessageContent || !conversationId || isPending) return;
     
     setInput('');
 
+    const userMessage: Message = { role: 'user', content: userMessageContent };
+    
+    // Optimistic update
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
+
     startTransition(async () => {
-        try {
-            await addMessageToFirestore(userMessage);
-
-            // Let the listener update the state, but we need the current history for the AI
-            const currentChatHistory = [...messages, userMessage].map(m => ({
-                role: m.role,
-                content: m.content
-            }));
-            
-            const result = await customerSupportChatbot({
-                name: conversation?.name || name,
-                email: conversation?.email || email,
-                message: messageContent,
-                conversationHistory: currentChatHistory,
-            });
-
-            if (result.response) {
-                await addMessageToFirestore({ role: 'model', content: result.response });
-            }
-        } catch(error) {
-            console.error("Error in chat submission:", error);
-        }
+        // Add to firestore
+        await addMessageToFirestore(userMessage);
+        
+        // Get bot reply
+        await handleBotReply(userMessageContent, newMessages);
     });
   };
   

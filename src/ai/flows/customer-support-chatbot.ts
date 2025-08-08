@@ -40,10 +40,12 @@ const customerSupportChatbotFlow = ai.defineFlow(
     outputSchema: CustomerSupportChatbotOutputSchema,
   },
   async input => {
-    let response = "Thank you for your message. Our support team will get back to you shortly.";
+    let response: string;
 
     if (input.message.trim().toLowerCase() === 'hi') {
       response = "Hello! How can I help you today?";
+    } else {
+      response = "Thank you for your message. Our support team will contact you soon.";
     }
     
     return {
