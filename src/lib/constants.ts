@@ -228,7 +228,7 @@ export const whyChooseUs = {
     mission: {
         title: 'Our Mission and Goals',
         content: 'Our mission is to bridge the gap between academia and industry by providing practical, hands-on training and real-world development services. We aim to empower individuals and businesses with the skills and solutions they need to thrive in the digital age.',
-        imageUrl: 'https://images.unsplash.com/photo-1573496774435-6435fd2897f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMG1pc3Npb258ZW58MHx8fHwxNzU0Mzk4MDY3fDA&ixlib=rb-4.1.0&q=80&w=1080',
+        imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOcyRcx5HyAf-dLe9q_I10avsEOkegwTrR-A&s',
         imageHint: 'business mission'
     },
     support: {
