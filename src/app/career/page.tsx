@@ -77,11 +77,11 @@ export default function CareerPage() {
             </div>
              <div className="relative h-80 w-full">
                 <Image
-                    src="https://images.unsplash.com/photo-1522071820081-009f0129c7da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYXBweSUyMG9mZmljZSUyMHRlYW18ZW58MHx8fHwxNzU0NDAyNjI4fDA&ixlib=rb-4.1.0&q=80&w=1080"
+                    src="https://img.freepik.com/free-photo/ui-ux-representations-with-laptop_23-2150201871.jpg?semt=ais_hybrid&w=740&q=80"
                     alt="Team collaboration"
                     fill
                     className="rounded-lg shadow-xl object-cover"
-                    data-ai-hint="happy office team"
+                    data-ai-hint="ui ux design"
                 />
             </div>
           </div>
