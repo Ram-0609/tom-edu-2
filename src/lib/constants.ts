@@ -112,7 +112,7 @@ export const allServices = [
                 id: 'custom-software',
                 name: 'Custom Software',
                 description: 'Tailored software solutions designed to meet the unique needs of your business. We build scalable, secure, and efficient applications from the ground up.',
-                imageUrl: 'https://placehold.co/600x400.png',
+                imageUrl: 'https://media.istockphoto.com/id/1803992649/vector/software-development-coding-process-concept-programming-testing-cross-platform-code-app-on.jpg?s=612x612&w=0&k=20&c=9JX_Uhk0YSIqakQEXiSjo5NutvD4C8XOGIMc1cGRhiM=',
                 imageHint: 'software architecture'
             },
             {
