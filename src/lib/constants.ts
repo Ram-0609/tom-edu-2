@@ -92,8 +92,8 @@ export const allServices = [
                 id: 'android',
                 name: 'Android Application Development',
                 description: 'Custom Android apps that offer a seamless user experience. We leverage the latest technologies to build apps that are fast, reliable, and engaging.',
-                imageUrl: 'https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbmRyb2lkfGVufDB8fHx8MTc1NDM4NjM1N3ww&ixlib=rb-4.1.0&q=80&w=1080',
-                imageHint: 'android logo'
+                imageUrl: 'https://img.freepik.com/free-vector/flat-design-ui-ux-background-illustrated_23-2149054879.jpg?semt=ais_hybrid&w=740&q=80',
+                imageHint: 'android development'
             },
             {
                 id: 'ios',
