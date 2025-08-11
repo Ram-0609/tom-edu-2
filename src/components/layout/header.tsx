@@ -5,18 +5,11 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
-import { navLinks, serviceDropdown } from '@/lib/constants';
+import { navLinks } from '@/lib/constants';
 import { ThemeToggle } from './theme-toggle';
+import { ServicesDropdown } from './services-dropdown';
 
 export const Header = () => {
   const pathname = usePathname();
@@ -53,25 +46,7 @@ export const Header = () => {
         <nav className="hidden md:flex flex-1 items-center justify-center gap-6 text-sm font-medium">
           {navLinks.map((link) =>
             link.href === '/services' ? (
-              <DropdownMenu key={link.name}>
-                <DropdownMenuTrigger className={cn('flex items-center gap-1 transition-colors hover:text-primary outline-none',
-                  pathname.startsWith(link.href) ? 'text-primary font-semibold' : 'text-foreground/80')}>
-                  {link.name}
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  {serviceDropdown.map((group, index) => (
-                    <div key={group.heading}>
-                      {index > 0 && <DropdownMenuSeparator />}
-                      <DropdownMenuLabel>{group.heading}</DropdownMenuLabel>
-                      {group.links.map((item) => (
-                        <DropdownMenuItem key={item.name} asChild>
-                          <Link href={item.href}>{item.name}</Link>
-                        </DropdownMenuItem>
-                      ))}
-                    </div>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <ServicesDropdown key={link.name} />
             ) : (
               <NavLink key={link.name} href={link.href}>
                 {link.name}
