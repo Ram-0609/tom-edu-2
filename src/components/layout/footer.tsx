@@ -45,7 +45,7 @@ export function Footer() {
                     <ul className="space-y-2 text-sm">
                     <li><Link href="/terms" className="text-muted-foreground hover:text-primary">Terms and condition</Link></li>
                     <li><Link href="/privacy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
-                    <li><Link href="/cookies" className="text-muted-foreground hover:text-primary">Cookies policy</Link></li>
+                    <li><Link href="/cookies" className="text-muted-foreground hover:text-primary">Cookies Policy</Link></li>
                     </ul>
                 </div>
                 <div>
