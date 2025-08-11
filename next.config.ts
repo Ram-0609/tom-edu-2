@@ -84,6 +84,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'e0.pxfuel.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'i.pinimg.com',
+      },
     ],
   },
 };
