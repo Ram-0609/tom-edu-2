@@ -79,7 +79,7 @@ export const allServices = [
                 id: 'web-apps',
                 name: 'Web Development',
                 description: 'Develop robust, scalable web applications for a variety of business purposes, including internal tools, customer portals, and SaaS products.',
-                imageUrl: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWIlMjBkZXZlbG9wbWVudHxlbnwwfHx8fDE3NTQzOTMwMDl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+                imageUrl: 'https://ajsid.com/wp-content/uploads/2024/06/360_F_246628725_HO5rjCq9v1ETJ7xty0IZ8J95nuRIOltW.jpg',
                 imageHint: 'team meeting'
             },
         ],
