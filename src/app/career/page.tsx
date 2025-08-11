@@ -106,7 +106,7 @@ export default function CareerPage() {
                       </div>
                     </div>
                     <DialogTrigger asChild>
-                      <Button onClick={() => setSelectedJob(job)} className="bg-accent hover:bg-accent/90 text-accent-foreground mt-4 md:mt-0">
+                      <Button onClick={() => setSelectedJob(job)} className="mt-4 md:mt-0">
                         Apply Now
                       </Button>
                     </DialogTrigger>
@@ -163,7 +163,7 @@ export default function CareerPage() {
                 <DialogClose asChild>
                   <Button type="button" variant="secondary">Cancel</Button>
                 </DialogClose>
-                <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">Submit Application</Button>
+                <Button type="submit">Submit Application</Button>
               </DialogFooter>
             </form>
           </DialogContent>
