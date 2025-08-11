@@ -2,6 +2,7 @@ import { blogPosts } from '@/lib/constants';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Calendar, User } from 'lucide-react';
+import React from 'react';
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({
@@ -9,7 +10,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function BlogPostPage({ params: { slug } }: { params: { slug: string } }) {
+export default function BlogPostPage({ params }: { params: { slug: string } }) {
+  const { slug } = React.use(params);
   const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) {
@@ -20,8 +22,8 @@ export default function BlogPostPage({ params: { slug } }: { params: { slug: str
     <>
       <section className="relative py-20 md:py-32 bg-primary/10">
         <div className="container mx-auto px-4 text-center">
-            <h1 className="font-headline text-3xl md:text-5xl font-bold tracking-tight text-black max-w-4xl mx-auto">{post.title}</h1>
-            <div className="mt-6 flex justify-center items-center gap-6 text-black/80">
+            <h1 className="font-headline text-3xl md:text-5xl font-bold tracking-tight text-foreground max-w-4xl mx-auto">{post.title}</h1>
+            <div className="mt-6 flex justify-center items-center gap-6 text-foreground/80">
                 <div className="flex items-center gap-2">
                     <User className="h-5 w-5" />
                     <span>{post.author}</span>
@@ -47,7 +49,7 @@ export default function BlogPostPage({ params: { slug } }: { params: { slug: str
               />
             </div>
             <div 
-              className="prose prose-lg max-w-none prose-headings:font-headline prose-p:font-body"
+              className="prose prose-lg max-w-none prose-headings:font-headline prose-p:font-body dark:prose-invert"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
           </div>

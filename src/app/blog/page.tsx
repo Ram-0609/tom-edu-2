@@ -9,10 +9,10 @@ export default function BlogPage() {
     <>
       <section className="bg-primary/10 py-20 text-center">
         <div className="container mx-auto px-4">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-black md:text-5xl">
+          <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Our Blog
           </h1>
-          <p className="mt-4 text-lg text-black/80 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
             Stay updated with the latest trends in technology, career advice, and insights from our experts.
           </p>
         </div>

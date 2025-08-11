@@ -51,10 +51,10 @@ export default function CareerPage() {
     <>
       <section className="bg-primary/10 py-20 text-center">
         <div className="container mx-auto px-4">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-black md:text-5xl">
+          <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Join Our Team
           </h1>
-          <p className="mt-4 text-lg text-black/80 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
             Be a part of a passionate team that's shaping the future of tech education and development.
           </p>
         </div>
@@ -81,7 +81,7 @@ export default function CareerPage() {
                     alt="Team collaboration"
                     fill
                     className="rounded-lg shadow-xl object-cover"
-                    data-ai-hint="ui ux design"
+                    data-ai-hint="team collaboration"
                 />
             </div>
           </div>

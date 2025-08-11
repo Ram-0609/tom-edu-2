@@ -7,10 +7,10 @@ export default function ServicesPage() {
     <>
       <section className="bg-primary/10 py-20 text-center">
         <div className="container mx-auto px-4">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-black md:text-5xl">
+          <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Our Services
           </h1>
-          <p className="mt-4 text-lg text-black/80 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
             Delivering innovative solutions to drive your business forward.
           </p>
         </div>

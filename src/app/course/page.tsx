@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { courses } from '@/lib/constants';
-import { BookOpen, Calendar, Clock, Info, List, Star, Target, User, Mail, Phone } from 'lucide-react';
+import { BookOpen, Calendar, Clock, List, Star, Target, User, Mail, Phone } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 type Course = typeof courses[0];
@@ -68,10 +68,10 @@ export default function CoursePage() {
     <>
       <section className="bg-primary/10 py-20 text-center">
         <div className="container mx-auto px-4">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-black md:text-5xl">
+          <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground md:text-5xl">
             Our Courses
           </h1>
-          <p className="mt-4 text-lg text-black/80 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
             Explore our wide range of courses designed to equip you with the skills for tomorrow's tech landscape.
           </p>
         </div>
