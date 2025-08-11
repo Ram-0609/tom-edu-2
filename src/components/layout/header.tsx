@@ -8,8 +8,10 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { navLinks } from '@/lib/constants';
-import { ThemeToggle } from './theme-toggle';
+import dynamic from 'next/dynamic';
 import { ServicesDropdown } from './services-dropdown';
+
+const ThemeToggle = dynamic(() => import('./theme-toggle').then(m => m.ThemeToggle), { ssr: false });
 
 export const Header = () => {
   const pathname = usePathname();
