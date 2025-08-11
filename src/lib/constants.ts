@@ -99,7 +99,7 @@ export const allServices = [
                 id: 'ios',
                 name: 'iOS Application Development',
                 description: 'Elegant and high-performance iOS apps for iPhone and iPad. Our development process focuses on quality, security, and user-centric design.',
-                imageUrl: 'https://images.unsplash.com/photo-1605106250963-8d1c0a8c9b4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpb3N8ZW58MHx8fHwxNzU0MzkzMjc3fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR_ASmNYr6zyaZhxrLZtWfEDXJ5djZQTocDg&s',
                 imageHint: 'iphone apps'
             },
         ],
@@ -228,7 +228,7 @@ export const whyChooseUs = {
     mission: {
         title: 'Our Mission and Goals',
         content: 'Our mission is to bridge the gap between academia and industry by providing practical, hands-on training and real-world development services. We aim to empower individuals and businesses with the skills and solutions they need to thrive in the digital age.',
-        imageUrl: 'https://img.freepik.com/premium-photo/concept-mission-with-network-business-symbols_220873-12786.jpg',
+        imageUrl: 'https://i.pinimg.com/736x/f1/44/d4/f144d43dd8e7d3fa429cd6ef4a8e9e31.jpg',
         imageHint: 'business mission'
     },
     support: {
