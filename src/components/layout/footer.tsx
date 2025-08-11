@@ -33,6 +33,14 @@ export function Footer() {
               <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
             </ul>
           </div>
+           <div>
+            <h4 className="font-headline font-semibold mb-4">References</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/terms" className="text-muted-foreground hover:text-primary">Terms and condition</Link></li>
+              <li><Link href="/privacy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
+              <li><Link href="/cookies" className="text-muted-foreground hover:text-primary">Cookies policy</Link></li>
+            </ul>
+          </div>
           <div>
             <h4 className="font-headline font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
