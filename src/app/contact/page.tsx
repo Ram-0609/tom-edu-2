@@ -1,3 +1,4 @@
+
 'use client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -61,7 +62,7 @@ export default function ContactPage() {
                     </div>
                     <Input placeholder="Subject" />
                     <Textarea placeholder="Your Message" rows={6} />
-                    <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">Send Message</Button>
+                    <Button type="submit" className="w-full">Send Message</Button>
                   </form>
                 </CardContent>
               </Card>
