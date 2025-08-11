@@ -9,8 +9,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const { slug } = params;
+export default function BlogPostPage({ params: { slug } }: { params: { slug: string } }) {
   const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) {
