@@ -72,7 +72,7 @@ export const allServices = [
                 id: 'static-dynamic',
                 name: 'Digital Marketing',
                 description: 'From simple, lightning-fast static sites to complex, data-driven dynamic websites, we deliver solutions that fit your content and interactivity needs.',
-                imageUrl: 'https://i.pinimg.com/736x/f1/44/d4/f144d43dd8e7d3fa429cd6ef4a8e9e31.jpg',
+                imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaC-AoqYSM6Od6APDT-60t00NMPo902HAEOA&s',
                 imageHint: 'marketing chart'
             },
             {
