@@ -45,7 +45,7 @@ export default function AboutPage() {
             </div>
             <div className="relative h-96 w-full">
               <Image 
-                src="https://t3.ftcdn.net/jpg/03/04/26/00/360_F_304260079_AwyXBUBSjjReWi8QBd7twbQyzpDsurUv.jpg" 
+                src="https://t3.ftcdn.net/jpg/04/73/10/98/240_F_473109846_jX1IvpqrXkxUAkS1J3Ctxqjccz2t560G.jpg" 
                 alt="Our Mission" 
                 fill 
                 className="rounded-lg shadow-xl object-cover"
