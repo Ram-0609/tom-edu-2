@@ -45,7 +45,7 @@ export default function AboutPage() {
             </div>
             <div className="relative h-96 w-full">
               <Image 
-                src="https://bynanbusinesssolutions.com/wp-content/uploads/2023/05/iStock-1396201259-e1702316626674.jpg" 
+                src="https://img.freepik.com/premium-photo/concept-mission-with-network-business-symbols_220873-12797.jpg" 
                 alt="Our Mission" 
                 fill 
                 className="rounded-lg shadow-xl object-cover"
