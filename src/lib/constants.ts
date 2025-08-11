@@ -99,7 +99,7 @@ export const allServices = [
                 id: 'ios',
                 name: 'iOS Application Development',
                 description: 'Elegant and high-performance iOS apps for iPhone and iPad. Our development process focuses on quality, security, and user-centric design.',
-                imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR_ASmNYr6zyaZhxrLZtWfEDXJ5djZQTocDg&s',
+                imageUrl: 'https://www.vervelogic.com/images/mobile/more/ios/ios-banner.png',
                 imageHint: 'iphone apps'
             },
         ],

@@ -92,6 +92,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'ajsid.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'www.vervelogic.com',
+      },
     ],
   },
 };
