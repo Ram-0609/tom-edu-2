@@ -75,7 +75,11 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'www.shutterstock.com',
-      }
+      },
+      {
+        protocol: 'https',
+        hostname: 'scontent.fsxv4-1.fna.fbcdn.net',
+      },
     ],
   },
 };
