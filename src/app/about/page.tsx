@@ -45,11 +45,11 @@ export default function AboutPage() {
             </div>
             <div className="relative h-96 w-full">
               <Image 
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGNvbGxhYm9yYXRpb258ZW58MHx8fHwxNzU0MzgzNjIxfDA&ixlib=rb-4.1.0&q=80&w=1080" 
+                src="https://t3.ftcdn.net/jpg/03/04/26/00/360_F_304260079_AwyXBUBSjjReWi8QBd7twbQyzpDsurUv.jpg" 
                 alt="Our Mission" 
                 fill 
                 className="rounded-lg shadow-xl object-cover"
-                data-ai-hint="students collaboration"
+                data-ai-hint="innovation vision"
               />
             </div>
           </div>
