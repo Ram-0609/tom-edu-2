@@ -65,7 +65,7 @@ export const allServices = [
                 id: 'e-commerce',
                 name: 'ITES & BPO',
                 description: 'E-Commerce Development involves creating online platforms for businesses to sell products or services digitally. It includes features like shopping carts, secure payment gateways, product catalogs, and user-friendly interfaces. Our team builds responsive, scalable, and customized e-commerce websites that enhance customer experience and boost online sales effectively for all business types.',
-                imageUrl: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpdGVzJTIwYnBvfGVufDB8fHx8MTc1NDM5MjgyMHww&ixlib=rb-4.1.0&q=80&w=1080',
+                imageUrl: 'https://e0.pxfuel.com/wallpapers/1001/544/desktop-wallpaper-rl-india-business-process-outsourcing-bpo-best-bpo-services-ites-bpo-in-kanpur-it-support.jpg',
                 imageHint: 'customer service'
             },
             {
@@ -228,7 +228,7 @@ export const whyChooseUs = {
     mission: {
         title: 'Our Mission and Goals',
         content: 'Our mission is to bridge the gap between academia and industry by providing practical, hands-on training and real-world development services. We aim to empower individuals and businesses with the skills and solutions they need to thrive in the digital age.',
-        imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOcyRcx5HyAf-dLe9q_I10avsEOkegwTrR-A&s',
+        imageUrl: 'https://img.freepik.com/premium-photo/concept-mission-with-network-business-symbols_220873-12786.jpg',
         imageHint: 'business mission'
     },
     support: {

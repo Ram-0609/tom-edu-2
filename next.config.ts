@@ -80,6 +80,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'scontent.fsxv4-1.fna.fbcdn.net',
       },
+      {
+        protocol: 'https',
+        hostname: 'e0.pxfuel.com',
+      },
     ],
   },
 };
