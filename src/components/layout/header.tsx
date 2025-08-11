@@ -16,6 +16,7 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { navLinks, serviceDropdown } from '@/lib/constants';
+import { ThemeToggle } from './theme-toggle';
 
 export const Header = () => {
   const pathname = usePathname();
@@ -80,6 +81,7 @@ export const Header = () => {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
+          <ThemeToggle />
           <Button asChild>
             <Link href="/contact#quote">Get a Quote</Link>
           </Button>
@@ -111,9 +113,12 @@ export const Header = () => {
                       {link.name}
                     </NavLink>
                   ))}
-                  <Button asChild>
-                    <Link href="/contact#quote" onClick={() => setIsMobileMenuOpen(false)}>Get a Quote</Link>
-                  </Button>
+                   <div className="flex items-center gap-4">
+                    <ThemeToggle />
+                    <Button asChild className="flex-grow">
+                      <Link href="/contact#quote" onClick={() => setIsMobileMenuOpen(false)}>Get a Quote</Link>
+                    </Button>
+                  </div>
                 </nav>
               </div>
             </SheetContent>
