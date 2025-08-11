@@ -61,11 +61,11 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
              <div className="relative h-96 w-full">
               <Image 
-                src="https://www.shutterstock.com/image-photo/indian-girl-student-wear-headphones-260nw-1780310117.jpg" 
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y29tcHV0ZXIlMjB0cmFpbmluZ3xlbnwwfHwwfHx8MA%3D%3D" 
                 alt="Coaching Services" 
                 fill
                 className="rounded-lg shadow-xl object-cover"
-                data-ai-hint="coaching services"
+                data-ai-hint="computer training"
                 />
             </div>
             <div className="space-y-6">
