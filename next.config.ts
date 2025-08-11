@@ -96,6 +96,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'www.vervelogic.com',
       },
+      {
+        protocol: 'https',
+        hostname: 't4.ftcdn.net',
+      },
     ],
   },
 };

@@ -119,7 +119,7 @@ export const allServices = [
                 id: 'data-analytics',
                 name: 'Data Analytics',
                 description: 'Unlock insights from your data with our advanced analytics services. We help you make data-driven decisions to optimize performance and drive growth.',
-                imageUrl: 'https://placehold.co/600x400.png',
+                imageUrl: 'https://t4.ftcdn.net/jpg/04/35/31/47/360_F_435314769_TXsKQ6aQfoHMZJfGcXtaXhyoY7iHK3ld.jpg',
                 imageHint: 'data charts'
             },
         ],
