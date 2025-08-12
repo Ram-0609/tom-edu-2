@@ -1,9 +1,9 @@
 
 'use client';
-import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { MessageCircle, X } from 'lucide-react';
 import React from 'react';
+import { cn } from '@/lib/utils';
+import { buttonVariants } from '@/components/ui/button';
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
@@ -24,14 +24,17 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export function ChatWidget() {
     return (
-        <Link href="https://wa.me/919884411456" target="_blank" rel="noopener noreferrer">
-            <Button
-                asChild
-                className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-110"
-                aria-label="Chat on WhatsApp"
-            >
-                <WhatsAppIcon />
-            </Button>
+        <Link 
+            href="https://wa.me/919884411456" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className={cn(
+                buttonVariants({ size: 'icon' }),
+                "fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-110"
+            )}
+            aria-label="Chat on WhatsApp"
+        >
+            <WhatsAppIcon className="h-8 w-8" />
         </Link>
     );
 }
