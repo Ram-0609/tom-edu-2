@@ -10,7 +10,7 @@ export default function ServicesPage() {
       <section 
         className="relative py-20 text-center text-white"
         style={{
-          backgroundImage: `url('https://e0.pxfuel.com/wallpapers/180/330/desktop-wallpaper-nekodaharkness-s-uploaded-bubbles-dark-blue-new-thumbnail.jpg')`,
+          backgroundImage: `url('https://static.vecteezy.com/system/resources/thumbnails/011/545/805/small_2x/abstract-luxury-glowing-lines-curved-overlapping-on-dark-blue-background-template-premium-award-design-free-vector.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -36,7 +36,7 @@ export default function ServicesPage() {
                 </h2>
                 <div className={cn(
                   "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
-                  serviceCategory.id === 'app-dev' && 'md:justify-center'
+                  serviceCategory.id === 'app-dev' && 'md:grid-cols-3 justify-center'
                   )}>
                   {serviceCategory.items.map((service) => (
                     <Card key={service.id} className="overflow-hidden group hover:shadow-xl transition-shadow duration-300">
