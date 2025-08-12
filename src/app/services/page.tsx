@@ -2,6 +2,7 @@
 import { allServices } from '@/lib/constants';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 export default function ServicesPage() {
   return (
@@ -33,7 +34,10 @@ export default function ServicesPage() {
                 <h2 className="font-headline text-3xl font-bold tracking-tight text-center mb-12">
                   {serviceCategory.category}
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className={cn(
+                  "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+                  serviceCategory.id === 'app-dev' && 'md:justify-center'
+                  )}>
                   {serviceCategory.items.map((service) => (
                     <Card key={service.id} className="overflow-hidden group hover:shadow-xl transition-shadow duration-300">
                        <CardHeader className="p-0">
