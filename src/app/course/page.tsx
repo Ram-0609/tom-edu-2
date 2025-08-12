@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -69,7 +70,7 @@ export default function CoursePage() {
       <section 
         className="relative py-20 text-center text-white"
         style={{
-          backgroundImage: `url('https://www.shutterstock.com/image-photo/elearning-education-online-exam-concept-260nw-2422421261.jpg')`,
+          backgroundImage: `url('https://img.freepik.com/premium-vector/e-learning-education-online-digital-technology-with-icon-blue-background-internet-lessons_252172-1281.jpg?w=360')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
