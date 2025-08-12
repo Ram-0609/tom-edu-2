@@ -35,7 +35,7 @@ export const Header = () => {
     <header className="sticky top-0 z-50 w-full border-b border-primary/10 bg-primary">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 group">
-          <Image src="https://i.postimg.cc/YSKZGLm3/TOM-Logo-removebg-preview.png" alt="TOM Logo" width={40} height={40} className="h-10 w-auto"/>
+          <Image src="https://i.postimg.cc/WpCDksX3/TOM-Logo-modified.png" alt="TOM Logo" width={40} height={40} className="h-10 w-auto"/>
           <div className="font-headline text-base font-bold text-primary-foreground transition-colors whitespace-nowrap hidden lg:block">
             <div>Total Outsource</div>
             <div>Management</div>
@@ -72,7 +72,7 @@ export const Header = () => {
               <div className="p-4">
                 <div className="flex justify-between items-center mb-6">
                    <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
-                     <Image src="https://i.postimg.cc/YSKZGLm3/TOM-Logo-removebg-preview.png" alt="TOM Logo" width={32} height={32} />
+                     <Image src="https://i.postimg.cc/WpCDksX3/TOM-Logo-modified.png" alt="TOM Logo" width={32} height={32} />
                      <span className="font-headline text-lg font-bold">TOM</span>
                    </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
