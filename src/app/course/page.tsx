@@ -66,12 +66,20 @@ export default function CoursePage() {
 
   return (
     <>
-      <section className="bg-primary/10 py-20 text-center">
-        <div className="container mx-auto px-4">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+      <section 
+        className="relative py-20 text-center text-white"
+        style={{
+          backgroundImage: `url('https://www.shutterstock.com/image-photo/elearning-education-online-exam-concept-260nw-2422421261.jpg')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/50 z-0"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
             Our Courses
           </h1>
-          <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto">
             Explore our wide range of courses designed to equip you with the skills for tomorrow's tech landscape.
           </p>
         </div>
