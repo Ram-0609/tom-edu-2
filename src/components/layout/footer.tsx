@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <Image src="https://www.totalom.com/assets/tom-high-resolution-logo-transparent_1753645116528-BmjUKpyT.png" alt="TOM Logo" width={40} height={40} />
+              <Image src="https://i.postimg.cc/ncnL7Mqn/TOM-Logo.jpg" alt="TOM Logo" width={40} height={40} />
               <div className="font-headline text-lg font-bold">
                 <div>Total Outsource</div>
                 <div>Management</div>
