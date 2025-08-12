@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { ChatWidget } from '@/components/layout/chat-widget';
 import { ThemeProvider } from '@/components/layout/theme-provider';
+import { ClientOnly } from '@/components/layout/client-only';
 
 export const metadata: Metadata = {
   title: 'TomEd',
@@ -34,7 +35,9 @@ export default function RootLayout({
             <main>{children}</main>
             <Footer />
             <Toaster />
-            <ChatWidget />
+            <ClientOnly>
+                <ChatWidget />
+            </ClientOnly>
         </ThemeProvider>
       </body>
     </html>
