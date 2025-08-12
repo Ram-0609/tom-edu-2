@@ -70,7 +70,7 @@ export default function CoursePage() {
       <section 
         className="relative py-20 text-center text-white"
         style={{
-          backgroundImage: `url('https://img.freepik.com/premium-vector/e-learning-education-online-digital-technology-with-icon-blue-background-internet-lessons_252172-1281.jpg?w=360')`,
+          backgroundImage: `url('https://t3.ftcdn.net/jpg/02/13/59/40/360_F_213594025_gAzvAKRuB2uYrfBc88HhwSZBb1M4eWWA.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
