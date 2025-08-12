@@ -9,12 +9,20 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-primary/10 py-20 text-center">
-        <div className="container mx-auto px-4">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+      <section 
+        className="relative py-20 text-center text-white"
+        style={{
+          backgroundImage: `url('https://images.rawpixel.com/image_social_landscape/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcm0zNzgtMDkta255OWZoM2IuanBn.jpg')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/50 z-0"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
             Get in Touch
           </h1>
-          <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto">
             We're here to help. Whether you have a question about our courses or need a quote for a project, feel free to reach out.
           </p>
         </div>
