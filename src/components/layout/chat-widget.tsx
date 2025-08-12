@@ -21,18 +21,14 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export function ChatWidget() {
     return (
-        <div 
-            className="fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-110"
+        <Link 
+            href="https://wa.me/919884411456" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-110"
+            aria-label="Chat on WhatsApp"
         >
-            <Link 
-                href="https://wa.me/919884411456" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex h-full w-full items-center justify-center"
-                aria-label="Chat on WhatsApp"
-            >
-                <WhatsAppIcon className="h-8 w-8" />
-            </Link>
-        </div>
+            <WhatsAppIcon className="h-8 w-8" />
+        </Link>
     );
 }
