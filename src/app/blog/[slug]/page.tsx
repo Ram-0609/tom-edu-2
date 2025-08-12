@@ -11,7 +11,7 @@ export async function generateStaticParams() {
 }
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const { slug } = React.use(params);
+  const { slug } = params;
   const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) {
