@@ -115,7 +115,7 @@ export default function CareerPage() {
                       </div>
                     </div>
                     <DialogTrigger asChild>
-                      <Button onClick={() => setSelectedJob(job)} className="mt-4 md:mt-0">
+                      <Button onClick={() => setSelectedJob(job)} className="mt-4 md:mt-0 transition-all duration-300 hover:shadow-lg hover:shadow-primary/50 hover:-translate-y-1">
                         Apply Now
                       </Button>
                     </DialogTrigger>

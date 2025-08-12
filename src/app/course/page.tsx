@@ -104,7 +104,7 @@ export default function CoursePage() {
                 <div className="p-6 pt-0">
                   <Dialog onOpenChange={(open) => !open && setSelectedCourse(null)}>
                     <DialogTrigger asChild>
-                      <Button className="w-full" onClick={() => setSelectedCourse(course)}>
+                      <Button className="w-full transition-all duration-300 hover:shadow-lg hover:shadow-primary/50 hover:-translate-y-1" onClick={() => setSelectedCourse(course)}>
                         View Details & Apply
                       </Button>
                     </DialogTrigger>
