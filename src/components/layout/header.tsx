@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { navLinks } from '@/lib/constants';
 import { ServicesDropdown } from './services-dropdown';
+import { ThemeToggle } from './theme-toggle';
 
 export const Header = () => {
   const pathname = usePathname();
@@ -56,6 +57,7 @@ export const Header = () => {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
+          <ThemeToggle />
           <Button asChild variant="secondary">
             <Link href="/contact#quote">Get a Quote</Link>
           </Button>
