@@ -1,3 +1,4 @@
+
 import { allServices } from '@/lib/constants';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -5,12 +6,20 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 export default function ServicesPage() {
   return (
     <>
-      <section className="bg-primary/10 py-20 text-center">
-        <div className="container mx-auto px-4">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+      <section 
+        className="relative py-20 text-center text-white"
+        style={{
+          backgroundImage: `url('https://e0.pxfuel.com/wallpapers/180/330/desktop-wallpaper-nekodaharkness-s-uploaded-bubbles-dark-blue-new-thumbnail.jpg')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/50 z-0"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <h1 className="font-headline text-4xl font-bold tracking-tight md:text-5xl">
             Our Services
           </h1>
-          <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-white/90 max-w-2xl mx-auto">
             Delivering innovative solutions to drive your business forward.
           </p>
         </div>
