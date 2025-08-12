@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -39,17 +40,30 @@ const customerSupportChatbotFlow = ai.defineFlow(
     inputSchema: CustomerSupportChatbotInputSchema,
     outputSchema: CustomerSupportChatbotOutputSchema,
   },
-  async input => {
-    let response: string;
+  async (input) => {
+    const { output } = await ai.generate({
+      prompt: `You are a friendly and helpful customer support agent for TOM Education Hub.
+      Your goal is to answer user questions about courses, services, and general inquiries.
+      Keep your responses concise and helpful.
 
-    if (input.message.trim().toLowerCase() === 'hi') {
-      response = "Hello! How can I help you today?";
-    } else {
-      response = "Thank you for your message. Our support team will contact you soon.";
+      Here is the conversation history:
+      ${input.conversationHistory?.map(m => `${m.role}: ${m.content}`).join('\n') || 'No history yet.'}
+
+      User's new message:
+      user: ${input.message}
+      
+      Your response:`,
+      config: {
+        maxOutputTokens: 250,
+      }
+    });
+
+    if (!output) {
+      return { response: "I'm sorry, I couldn't generate a response. Please try again." };
     }
     
     return {
-      response,
+      response: output,
     };
   }
 );
