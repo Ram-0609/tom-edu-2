@@ -24,10 +24,11 @@ export function ChatWidget() {
     return (
         <Link href="https://wa.me/919884411456" target="_blank" rel="noopener noreferrer">
             <Button
+                asChild
                 className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-110"
                 aria-label="Chat on WhatsApp"
             >
-                <WhatsAppIcon />
+                <a><WhatsAppIcon /></a>
             </Button>
         </Link>
     );
