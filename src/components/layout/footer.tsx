@@ -23,7 +23,7 @@ export function Footer() {
             </p>
              <div className="flex gap-4 mt-4">
               <Link href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="group">
-                <Image src="https://i.postimg.cc/F1tK1t2z/social-media.png" alt="Twitter Logo" width={20} height={20} className="filter brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity"/>
+                <Image src="https://postimg.cc/xX9NskQW" alt="Twitter Logo" width={20} height={20} className="opacity-80 group-hover:opacity-100 transition-opacity"/>
               </Link>
               <Link href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="group"><Facebook className="h-5 w-5 text-primary-foreground/80 group-hover:text-primary-foreground transition-colors" /></Link>
               <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="group"><Linkedin className="h-5 w-5 text-primary-foreground/80 group-hover:text-primary-foreground transition-colors" /></Link>
