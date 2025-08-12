@@ -23,8 +23,8 @@ export const Header = () => {
       <Link
         href={href}
         className={cn(
-          'transition-colors hover:text-primary',
-          isActive ? 'text-primary font-semibold' : 'text-foreground/80'
+          'transition-colors hover:text-primary-foreground/80',
+          isActive ? 'text-primary-foreground font-semibold' : 'text-primary-foreground/80'
         )}
         onClick={() => setIsMobileMenuOpen(false)}
         {...props}
@@ -35,11 +35,11 @@ export const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-primary/10 bg-primary">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 group">
           <Image src="https://i.postimg.cc/YSKZGLm3/TOM-Logo-removebg-preview.png" alt="TOM Logo" width={40} height={40} className="h-10 w-auto"/>
-          <div className="font-headline text-base font-bold text-foreground group-hover:text-primary transition-colors whitespace-nowrap hidden lg:block">
+          <div className="font-headline text-base font-bold text-primary-foreground transition-colors whitespace-nowrap hidden lg:block">
             <div>Total Outsource</div>
             <div>Management</div>
           </div>
@@ -59,7 +59,7 @@ export const Header = () => {
 
         <div className="hidden md:flex items-center gap-4">
           <ThemeToggle />
-          <Button asChild>
+          <Button asChild variant="secondary">
             <Link href="/contact#quote">Get a Quote</Link>
           </Button>
         </div>
@@ -67,7 +67,7 @@ export const Header = () => {
         <div className="md:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Open menu</span>
               </Button>
@@ -86,9 +86,17 @@ export const Header = () => {
                 </div>
                 <nav className="flex flex-col gap-6">
                   {navLinks.map((link) => (
-                    <NavLink key={link.name} href={link.href}>
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      className={cn(
+                        'transition-colors hover:text-primary',
+                        pathname === link.href ? 'text-primary font-semibold' : 'text-foreground/80'
+                      )}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
                       {link.name}
-                    </NavLink>
+                    </Link>
                   ))}
                    <div className="flex items-center gap-4">
                     <ThemeToggle />

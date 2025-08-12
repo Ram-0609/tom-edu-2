@@ -21,8 +21,8 @@ const ServicesDropdownComponent = () => {
         <DropdownMenu>
             <DropdownMenuTrigger
               className={cn(
-                'flex items-center gap-1 transition-colors hover:text-primary outline-none',
-                pathname.startsWith('/services') ? 'text-primary font-semibold' : 'text-foreground/80'
+                'flex items-center gap-1 transition-colors outline-none',
+                pathname.startsWith('/services') ? 'text-primary-foreground font-semibold' : 'text-primary-foreground/80 hover:text-primary-foreground'
               )}
             >
               Services
