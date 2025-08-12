@@ -28,7 +28,7 @@ export function ChatWidget() {
                 className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-110"
                 aria-label="Chat on WhatsApp"
             >
-                <a><WhatsAppIcon /></a>
+                <WhatsAppIcon />
             </Button>
         </Link>
     );
