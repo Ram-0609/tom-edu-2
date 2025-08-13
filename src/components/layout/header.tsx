@@ -56,8 +56,11 @@ export const Header = () => {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <Button asChild variant="secondary">
-            <Link href="/contact#quote">Get a Quote</Link>
+          <Button asChild variant="secondary" className="relative overflow-hidden group">
+            <Link href="/contact#quote">
+                <span className="absolute w-full h-full bg-gradient-to-r from-secondary to-secondary/70 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-in-out"></span>
+                <span className="relative z-10">Get a Quote</span>
+            </Link>
           </Button>
         </div>
 
