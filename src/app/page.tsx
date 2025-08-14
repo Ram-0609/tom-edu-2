@@ -147,10 +147,11 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="relative overflow-hidden group bg-transparent border border-white text-white hover:bg-white hover:text-primary transition-colors text-lg px-8 py-6"
+              className="relative overflow-hidden group bg-transparent border border-white text-white hover:text-primary transition-colors text-lg px-8 py-6"
             >
               <Link href="/contact#quote">
-                <span className="absolute w-full h-full bg-gradient-to-r from-white to-white/70 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-in-out"></span>
+                <span className="absolute inset-0 w-full h-full bg-white -translate-x-full transition-transform duration-500 ease-in-out group-hover:translate-x-0"></span>
+                <span className="absolute inset-0 w-full h-full bg-white/30 -translate-x-full transition-transform duration-700 ease-in-out delay-150 group-hover:translate-x-0"></span>
                 <span className="relative z-10">Get a Quote</span>
                 </Link>
             </Button>
