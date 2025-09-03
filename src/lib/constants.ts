@@ -10,6 +10,15 @@ export const navLinks = [
   { name: 'Contact Us', href: '/contact' },
 ];
 
+export const adminNavLinks = [
+    { name: 'Dashboard', href: '/admin' },
+    { name: 'Courses', href: '/admin/courses' },
+    { name: 'Services', href: '/admin/services' },
+    { name: 'Blog', href: '/admin/blog' },
+    { name: 'Careers', href: '/admin/careers' },
+];
+
+
 export const serviceDropdown = [
   {
     heading: 'Website Design & Development',
