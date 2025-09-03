@@ -1,0 +1,159 @@
+
+{
+  "pages": {
+    "collection": true,
+    "documents": {
+      "home": {
+        "fields": {
+          "hero": {
+            "title": "Unlock Your Potential with TOM Education Hub",
+            "subtitle": "Your gateway to mastering the latest technologies and advancing your career.",
+            "videoUrl": "https://video-previews.elements.envatousercontent.com/430c5bb2-553a-4cac-bdf8-c5011c15a352/watermarked_preview/watermarked_preview.mp4"
+          },
+          "whyChooseUs": {
+            "title": "Why Choose Us",
+            "items": [
+              {
+                "title": "Our Mission and Goals",
+                "content": "Our mission is to bridge the gap between academia and industry...",
+                "imageUrl": "https://i.pinimg.com/736x/f1/44/d4/f144d43dd8e7d3fa429cd6ef4a8e9e31.jpg",
+                "imageHint": "business mission"
+              },
+              {
+                "title": "Support and Services Provided",
+                "content": "We offer comprehensive support to our students and clients...",
+                "imageUrl": "https://images.unsplash.com/photo-1573497491208-6b1acb260507?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXBwb3J0JTIwc2VydmljZXN8ZW58MHx8fHwxNzU0Mzk4MDk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+                "imageHint": "support services"
+              }
+            ]
+          }
+        }
+      },
+      "about": {
+        "fields": {
+          "hero": {
+            "title": "About TOM Education Hub",
+            "subtitle": "Pioneering excellence in technology training and software development.",
+            "imageUrl": "https://i.pinimg.com/736x/14/a8/b7/14a8b7a3c652c428eb96278e434f1adb.jpg"
+          },
+          "visionAndMission": {
+            "title": "Our Vision and Mission",
+            "vision": "Our vision is to be a leading center for technology education...",
+            "mission": "Our mission is to provide accessible, high-quality technical education...",
+            "imageUrl": "https://t3.ftcdn.net/jpg/03/04/26/00/360_F_304260079_AwyXBUBSjjReWi8QBd7twbQyzpDsurUv.jpg",
+            "imageHint": "innovation vision"
+          },
+          "coachingServices": {
+            "title": "Best Coaching Services in Thanjavur",
+            "content": "TOM Education Hub is proud to be recognized as one of the best coaching centers...",
+            "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y29tcHV0ZXIlMjB0cmFpbmluZ3xlbnwwfHwwfHx8MA%3D%3D",
+            "imageHint": "computer training"
+          }
+        }
+      },
+      "career": {
+        "fields": {
+           "hero": {
+            "title": "Join Our Team",
+            "subtitle": "Be a part of a passionate team that's shaping the future of tech education and development.",
+            "imageUrl": "https://www.shutterstock.com/image-vector/ultra-hd-abstract-sci-fi-260nw-601773911.jpg"
+          },
+          "whyWorkAtTom": {
+            "title": "Why Work at TOM?",
+            "content": "At TOM Education Hub, we believe in fostering a culture of innovation...",
+            "benefits": [
+              "Competitive salary and benefits",
+              "Flexible work arrangements",
+              "Opportunities for professional development",
+              "A supportive and inclusive team culture"
+            ],
+            "imageUrl": "https://img.freepik.com/free-photo/ui-ux-representations-with-laptop_23-2150201871.jpg?semt=ais_hybrid&w=740&q=80",
+            "imageHint": "team collaboration"
+          }
+        }
+      },
+       "contact": {
+        "fields": {
+          "hero": {
+            "title": "Get in Touch",
+            "subtitle": "We're here to help. Whether you have a question about our courses or need a quote for a project, feel free to reach out.",
+            "imageUrl": "https://images.rawpixel.com/image_social_landscape/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcm0zNzgtMDkta255OWZoM2IuanBn.jpg"
+          },
+          "officeInfo": {
+            "address": "F2, ENPEE Arcade, 1, Medical College Rd, Eswari Nagar, Sundram Nagar, Thanjavur, Tamil Nadu 613004",
+            "phone": "098844 11456",
+            "email": "totalom.ind@gmail.com",
+            "mapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.589839176313!2d79.11582231474936!3d10.76639799232863!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baab8f9e6734c5f%3A0x86533ab7418815ff!2sENPEE%20Arcade!5e0!3m2!1sen!2sin!4v1678886365412!5m2!1sen!2sin"
+          }
+        }
+      }
+    }
+  },
+  "courses": {
+    "collection": true,
+    "documents": {
+      "[course-slug]": {
+        "fields": {
+          "name": "string",
+          "type": "string",
+          "duration": "string",
+          "about": "string",
+          "imageUrl": "string",
+          "imageHint": "string",
+          "modules": ["string"],
+          "highlights": ["string"],
+          "keyFeatures": ["string"],
+          "whatYouWillLearn": ["string"]
+        }
+      }
+    }
+  },
+  "services": {
+    "collection": true,
+    "documents": {
+      "[category-id]": {
+        "fields": {
+          "category": "string",
+          "items": [
+            {
+              "id": "string",
+              "name": "string",
+              "description": "string",
+              "imageUrl": "string",
+              "imageHint": "string"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "blog": {
+    "collection": true,
+    "documents": {
+      "[blog-post-slug]": {
+        "fields": {
+          "slug": "string",
+          "title": "string",
+          "excerpt": "string",
+          "author": "string",
+          "date": "string",
+          "imageUrl": "string",
+          "imageHint": "string",
+          "content": "string (HTML)"
+        }
+      }
+    }
+  },
+  "jobOpenings": {
+      "collection": true,
+      "documents": {
+          "[job-id]": {
+              "fields": {
+                  "title": "string",
+                  "location": "string",
+                  "type": "string"
+              }
+          }
+      }
+  }
+}
