@@ -1,20 +1,19 @@
 
-import { getBlogPost, getBlogPosts } from '@/lib/firestore';
+import { blogPosts } from '@/lib/constants';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Calendar, User } from 'lucide-react';
 import React from 'react';
 
 export async function generateStaticParams() {
-  const posts = await getBlogPosts();
-  return posts.map((post) => ({
+  return blogPosts.map((post) => ({
     slug: post.slug,
   }));
 }
 
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
+export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const { slug } = params;
-  const post = await getBlogPost(slug);
+  const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();

@@ -1,24 +1,11 @@
 
-'use client';
-import { useState, useEffect } from 'react';
-import { getBlogPosts } from '@/lib/firestore';
-import type { BlogPost } from '@/app/admin/blog/blog-post-form';
+import { blogPosts } from '@/lib/constants';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 
 export default function BlogPage() {
-    const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
-
-    useEffect(() => {
-        const fetchPosts = async () => {
-            const posts = await getBlogPosts();
-            setBlogPosts(posts);
-        };
-        fetchPosts();
-    }, []);
-
   return (
     <>
       <section 

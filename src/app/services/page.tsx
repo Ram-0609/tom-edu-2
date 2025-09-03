@@ -1,23 +1,10 @@
 
-'use client';
-import { useEffect, useState } from 'react';
-import { getServices } from '@/lib/firestore';
-import type { ServiceCategory } from '@/app/admin/services/service-form';
+import { allServices } from '@/lib/constants';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
 export default function ServicesPage() {
-    const [allServices, setAllServices] = useState<ServiceCategory[]>([]);
-
-    useEffect(() => {
-        const fetchServices = async () => {
-            const services = await getServices();
-            setAllServices(services);
-        };
-        fetchServices();
-    }, []);
-
   return (
     <>
       <section 

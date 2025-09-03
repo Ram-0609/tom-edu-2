@@ -10,24 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-
-const jobOpenings = [
-  {
-    title: 'Senior Frontend Developer',
-    location: 'Thanjavur, India',
-    type: 'Full-time',
-  },
-  {
-    title: 'Lead Mobile App Instructor',
-    location: 'Thanjavur',
-    type: 'Part-time',
-  },
-  {
-    title: 'Business Development Manager',
-    location: 'Thanjavur, India',
-    type: 'Full-time',
-  },
-];
+import { jobOpenings } from '@/lib/constants';
 
 type JobOpening = typeof jobOpenings[0];
 
@@ -154,8 +137,7 @@ export default function CareerPage() {
                    </div>
                 </div>
                 <div className="grid w-full items-center gap-1.5">
-                  <Label htmlFor="phone">Phone</Label>
-                   <div className="relative">
+                  <Label htmlFor="phone">Phone</Label>                   <div className="relative">
                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                      <Input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required className="pl-8" />
                    </div>

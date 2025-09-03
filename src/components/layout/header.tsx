@@ -56,11 +56,9 @@ export const Header = () => {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <Button asChild variant="secondary" className="relative overflow-hidden group">
+          <Button asChild variant="secondary">
             <Link href="/contact#quote">
-                <span className="absolute inset-0 w-full h-full bg-secondary -translate-x-full transition-transform duration-500 ease-in-out group-hover:translate-x-0"></span>
-                <span className="absolute inset-0 w-full h-full bg-white/30 -translate-x-full transition-transform duration-700 ease-in-out delay-150 group-hover:translate-x-0"></span>
-                <span className="relative z-10">Get a Quote</span>
+                Get a Quote
             </Link>
           </Button>
         </div>

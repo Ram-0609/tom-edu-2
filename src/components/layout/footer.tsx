@@ -22,11 +22,11 @@ export function Footer() {
               Empowering the next generation of tech leaders.
             </p>
              <div className="flex gap-4 mt-4">
+              <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="group"><Linkedin className="h-5 w-5 text-primary-foreground/80 group-hover:text-primary-foreground transition-colors" /></Link>
+              <Link href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="group"><Facebook className="h-5 w-5 text-primary-foreground/80 group-hover:text-primary-foreground transition-colors" /></Link>
               <Link href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="group">
                 <Image src="https://i.postimg.cc/4x9vxtSN/social-media-3-1.png" alt="Twitter Logo" width={20} height={20} className="filter brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity"/>
               </Link>
-              <Link href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="group"><Facebook className="h-5 w-5 text-primary-foreground/80 group-hover:text-primary-foreground transition-colors" /></Link>
-              <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="group"><Linkedin className="h-5 w-5 text-primary-foreground/80 group-hover:text-primary-foreground transition-colors" /></Link>
             </div>
           </div>
           <div className="lg:col-span-3">
