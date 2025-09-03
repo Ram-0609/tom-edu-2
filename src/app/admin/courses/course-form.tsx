@@ -15,10 +15,20 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { PlusCircle, Trash2 } from 'lucide-react';
-import type { courses } from '@/lib/constants';
 
 // Define the shape of a single course
-export type Course = (typeof courses)[0];
+export interface Course {
+  name: string;
+  type: string;
+  duration: string;
+  about: string;
+  imageUrl: string;
+  imageHint?: string;
+  modules: string[];
+  highlights: string[];
+  keyFeatures: string[];
+  whatYouWillLearn: string[];
+}
 
 const courseSchema = z.object({
   name: z.string().min(1, 'Course name is required'),
@@ -104,7 +114,7 @@ export function CourseForm({ course, onSubmit }: CourseFormProps) {
                     <FormItem>
                     <FormLabel>Course Name</FormLabel>
                     <FormControl>
-                        <Input placeholder="e.g. Frontend Development" {...field} />
+                        <Input placeholder="e.g. Frontend Development" {...field} disabled={!!course} />
                     </FormControl>
                     <FormMessage />
                     </FormItem>
@@ -191,4 +201,3 @@ export function CourseForm({ course, onSubmit }: CourseFormProps) {
     </Form>
   );
 }
-

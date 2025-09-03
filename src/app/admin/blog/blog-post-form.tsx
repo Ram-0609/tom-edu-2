@@ -14,9 +14,17 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import type { blogPosts } from '@/lib/constants';
 
-export type BlogPost = (typeof blogPosts)[0];
+export interface BlogPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  author: string;
+  date: string;
+  imageUrl: string;
+  imageHint?: string;
+  content: string;
+}
 
 const blogPostSchema = z.object({
   slug: z.string().min(1, 'Slug is required').regex(/^[a-z0-9-]+$/, 'Slug can only contain lowercase letters, numbers, and hyphens.'),

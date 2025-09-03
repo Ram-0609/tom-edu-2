@@ -14,10 +14,20 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import type { allServices } from '@/lib/constants';
 
-export type ServiceCategory = (typeof allServices)[0];
-export type ServiceItem = ServiceCategory['items'][0];
+export interface ServiceItem {
+  id: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  imageHint?: string;
+}
+
+export interface ServiceCategory {
+  id: string;
+  category: string;
+  items: ServiceItem[];
+}
 
 
 const serviceSchema = z.object({

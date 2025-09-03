@@ -1,6 +1,6 @@
 
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Table,
@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { courses as initialCourses } from '@/lib/constants';
+import { getCourses, addCourse, updateCourse, deleteCourse } from '@/lib/firestore';
 import { PlusCircle, MoreHorizontal, Edit, Trash2 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -22,9 +22,18 @@ import { CourseForm, type Course } from './course-form';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
 export default function CoursesPage() {
-  const [courses, setCourses] = useState<Course[]>(initialCourses);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const fetchCourses = async () => {
+    const fetchedCourses = await getCourses();
+    setCourses(fetchedCourses);
+  };
+
+  useEffect(() => {
+    fetchCourses();
+  }, []);
 
   const handleAddClick = () => {
     setSelectedCourse(null);
@@ -36,18 +45,20 @@ export default function CoursesPage() {
     setIsDialogOpen(true);
   };
 
-  const handleDeleteClick = (courseName: string) => {
-    setCourses(courses.filter((course) => course.name !== courseName));
+  const handleDeleteClick = async (courseName: string) => {
+    await deleteCourse(courseName);
+    fetchCourses();
   };
   
-  const handleFormSubmit = (courseData: Course) => {
+  const handleFormSubmit = async (courseData: Course) => {
     if (selectedCourse) {
       // We're editing an existing course
-      setCourses(courses.map(c => c.name === selectedCourse.name ? courseData : c));
+      await updateCourse(selectedCourse.name, courseData);
     } else {
       // We're adding a new course
-      setCourses([...courses, courseData]);
+      await addCourse(courseData, courseData.name);
     }
+    fetchCourses();
     setIsDialogOpen(false);
   };
 

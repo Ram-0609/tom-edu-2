@@ -1,10 +1,24 @@
-import { blogPosts } from '@/lib/constants';
+
+'use client';
+import { useState, useEffect } from 'react';
+import { getBlogPosts } from '@/lib/firestore';
+import type { BlogPost } from '@/app/admin/blog/blog-post-form';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 
 export default function BlogPage() {
+    const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+
+    useEffect(() => {
+        const fetchPosts = async () => {
+            const posts = await getBlogPosts();
+            setBlogPosts(posts);
+        };
+        fetchPosts();
+    }, []);
+
   return (
     <>
       <section 
@@ -30,7 +44,7 @@ export default function BlogPage() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogPosts.map((post) => (
-              <Card key={post.title} className="overflow-hidden flex flex-col group hover:shadow-xl transition-shadow duration-300">
+              <Card key={post.slug} className="overflow-hidden flex flex-col group hover:shadow-xl transition-shadow duration-300">
                 <CardHeader className="p-0">
                   <Link href={`/blog/${post.slug}`} className="block relative aspect-[3/2] w-full">
                     <Image

@@ -1,6 +1,6 @@
 
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Table,
@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { blogPosts as initialBlogPosts } from '@/lib/constants';
+import { getBlogPosts, addBlogPost, updateBlogPost, deleteBlogPost } from '@/lib/firestore';
 import { PlusCircle, MoreHorizontal, Edit, Trash2 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -22,9 +22,18 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { BlogPostForm, type BlogPost } from './blog-post-form';
 
 export default function BlogPage() {
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>(initialBlogPosts);
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const fetchBlogPosts = async () => {
+    const posts = await getBlogPosts();
+    setBlogPosts(posts);
+  };
+
+  useEffect(() => {
+    fetchBlogPosts();
+  }, []);
 
   const handleAddClick = () => {
     setSelectedPost(null);
@@ -36,18 +45,20 @@ export default function BlogPage() {
     setIsDialogOpen(true);
   };
 
-  const handleDeleteClick = (slug: string) => {
-    setBlogPosts(blogPosts.filter((post) => post.slug !== slug));
+  const handleDeleteClick = async (slug: string) => {
+    await deleteBlogPost(slug);
+    fetchBlogPosts();
   };
   
-  const handleFormSubmit = (postData: BlogPost) => {
+  const handleFormSubmit = async (postData: BlogPost) => {
     if (selectedPost) {
       // Editing an existing post
-      setBlogPosts(blogPosts.map(p => p.slug === selectedPost.slug ? postData : p));
+      await updateBlogPost(selectedPost.slug, postData);
     } else {
       // Adding a new post
-      setBlogPosts([...blogPosts, postData]);
+      await addBlogPost(postData, postData.slug);
     }
+    fetchBlogPosts();
     setIsDialogOpen(false);
   };
 

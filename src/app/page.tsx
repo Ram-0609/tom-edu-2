@@ -1,9 +1,10 @@
+
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { services, courses, whyChooseUs, blogPosts } from '@/lib/constants';
+import { whyChooseUs } from '@/lib/constants';
 import { ArrowRight, GraduationCap, LifeBuoy } from 'lucide-react';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
@@ -16,8 +17,12 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from 'embla-carousel-autoplay';
 import { cn } from '@/lib/utils';
+import { getCourses, getServices, getBlogPosts } from '@/lib/firestore';
+import type { Course } from '@/app/admin/courses/course-form';
+import type { BlogPost } from '@/app/admin/blog/blog-post-form';
+import type { ServiceItem } from '@/app/admin/services/service-form';
 
-const CourseCarousel = () => {
+const CourseCarousel = ({ courses }: { courses: Course[] }) => {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
@@ -111,6 +116,27 @@ const CourseCarousel = () => {
 };
 
 export default function Home() {
+    const [courses, setCourses] = useState<Course[]>([]);
+    const [services, setServices] = useState<ServiceItem[]>([]);
+    const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+
+    useEffect(() => {
+        const fetchHomePageData = async () => {
+            const fetchedCourses = await getCourses();
+            const fetchedServicesCategories = await getServices();
+            const fetchedBlogPosts = await getBlogPosts();
+            
+            // For the homepage, we just need the first 3 services overall.
+            const allServiceItems = fetchedServicesCategories.flatMap(cat => cat.items).slice(0, 3);
+            const renamedServices = allServiceItems.map(s => ({...s, title: s.name, imageHint: s.imageHint || ''}));
+
+            setCourses(fetchedCourses);
+            setServices(renamedServices);
+            setBlogPosts(fetchedBlogPosts);
+        };
+        fetchHomePageData();
+    }, []);
+
   return (
     <>
       <section className="relative h-screen w-full overflow-hidden">
@@ -147,11 +173,9 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="relative overflow-hidden group bg-transparent border border-white text-white hover:text-primary transition-colors text-lg px-8 py-6"
+              className="relative overflow-hidden group border border-white text-white hover:text-primary transition-colors text-lg px-8 py-6 bg-transparent before:absolute before:inset-0 before:bg-white before:scale-x-0 before:origin-left before:transition-transform before:duration-500 hover:before:scale-x-100"
             >
               <Link href="/contact#quote">
-                <span className="absolute inset-0 w-full h-full bg-white -translate-x-full transition-transform duration-500 ease-in-out group-hover:translate-x-0"></span>
-                <span className="absolute inset-0 w-full h-full bg-white/30 -translate-x-full transition-transform duration-700 ease-in-out delay-150 group-hover:translate-x-0"></span>
                 <span className="relative z-10">Get a Quote</span>
                 </Link>
             </Button>
@@ -170,13 +194,13 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
             {services.map(service => (
                <Card
-                key={service.title}
+                key={service.id}
                 className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300"
               >
                 <div className="relative aspect-[4/3] w-full">
                   <Image
                     src={service.imageUrl}
-                    alt={service.title}
+                    alt={service.name}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-110"
                     data-ai-hint={service.imageHint}
@@ -185,7 +209,7 @@ export default function Home() {
                 </div>
                 <div className="absolute bottom-0 left-0 p-6">
                   <h3 className="font-headline text-2xl font-bold text-white">
-                    {service.title}
+                    {service.name}
                   </h3>
                   <p className="text-white/80 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 max-h-0 group-hover:max-h-40">
                     {service.description}
@@ -206,7 +230,7 @@ export default function Home() {
             Kickstart your career with our industry-leading courses.
           </p>
           <div className="mt-12">
-            <CourseCarousel />
+            <CourseCarousel courses={courses} />
           </div>
         </div>
       </section>
@@ -251,7 +275,7 @@ export default function Home() {
           </p>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogPosts.slice(0, 3).map(post => (
-              <Card key={post.title} className="overflow-hidden group">
+              <Card key={post.slug} className="overflow-hidden group">
                 <Link href={`/blog/${post.slug}`}>
                   <div className="relative w-full aspect-[3/2] overflow-hidden">
                     <Image

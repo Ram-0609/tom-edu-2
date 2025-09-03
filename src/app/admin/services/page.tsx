@@ -1,8 +1,8 @@
 
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { allServices as initialServices } from '@/lib/constants';
+import { getServices, updateServiceCategory } from '@/lib/firestore';
 import { PlusCircle, Edit, Trash2 } from 'lucide-react';
 import { ServiceForm, type ServiceCategory, type ServiceItem } from './service-form';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -11,9 +11,18 @@ import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 
 export default function ServicesPage() {
-  const [servicesData, setServicesData] = useState<ServiceCategory[]>(initialServices);
+  const [servicesData, setServicesData] = useState<ServiceCategory[]>([]);
   const [selectedItem, setSelectedItem] = useState<{ categoryId: string; item: ServiceItem | null } | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const fetchServices = async () => {
+    const services = await getServices();
+    setServicesData(services);
+  }
+
+  useEffect(() => {
+    fetchServices();
+  }, []);
 
   const handleAddClick = (categoryId: string) => {
     setSelectedItem({ categoryId, item: null });
@@ -25,34 +34,31 @@ export default function ServicesPage() {
     setIsDialogOpen(true);
   };
 
-  const handleDeleteClick = (categoryId: string, itemId: string) => {
-    setServicesData(servicesData.map(cat => {
-        if (cat.id === categoryId) {
-            return {
-                ...cat,
-                items: cat.items.filter(item => item.id !== itemId)
-            };
-        }
-        return cat;
-    }));
+  const handleDeleteClick = async (categoryId: string, itemId: string) => {
+    const category = servicesData.find(cat => cat.id === categoryId);
+    if (category) {
+        const updatedItems = category.items.filter(item => item.id !== itemId);
+        await updateServiceCategory(categoryId, { items: updatedItems });
+        fetchServices();
+    }
   };
   
-  const handleFormSubmit = (formData: ServiceItem) => {
-    if (selectedItem?.item) { // Editing
-      setServicesData(servicesData.map(cat => {
-        if (cat.id === selectedItem.categoryId) {
-          return { ...cat, items: cat.items.map(i => i.id === selectedItem.item!.id ? formData : i) };
-        }
-        return cat;
-      }));
-    } else if (selectedItem) { // Adding
-      setServicesData(servicesData.map(cat => {
-        if (cat.id === selectedItem.categoryId) {
-          return { ...cat, items: [...cat.items, formData] };
-        }
-        return cat;
-      }));
+  const handleFormSubmit = async (formData: ServiceItem) => {
+    if (!selectedItem) return;
+
+    const category = servicesData.find(cat => cat.id === selectedItem.categoryId);
+    if (!category) return;
+    
+    let updatedItems: ServiceItem[];
+
+    if (selectedItem.item) { // Editing
+        updatedItems = category.items.map(i => i.id === selectedItem.item!.id ? formData : i)
+    } else { // Adding
+        updatedItems = [...category.items, formData];
     }
+    
+    await updateServiceCategory(selectedItem.categoryId, { items: updatedItems });
+    fetchServices();
     setIsDialogOpen(false);
   };
 

@@ -1,19 +1,18 @@
 
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { courses } from '@/lib/constants';
+import { getCourses } from '@/lib/firestore';
+import type { Course as CourseType } from '@/app/admin/courses/course-form';
 import { BookOpen, Calendar, Clock, List, Star, Target, User, Mail, Phone } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-type Course = typeof courses[0];
-
-const CourseRegistrationForm = ({ course, onFormSubmit }: { course: Course; onFormSubmit: (values: any) => void }) => {
+const CourseRegistrationForm = ({ course, onFormSubmit }: { course: CourseType; onFormSubmit: (values: any) => void }) => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -53,8 +52,17 @@ const CourseRegistrationForm = ({ course, onFormSubmit }: { course: Course; onFo
 
 
 export default function CoursePage() {
-  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [courses, setCourses] = useState<CourseType[]>([]);
+  const [selectedCourse, setSelectedCourse] = useState<CourseType | null>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+        const fetchedCourses = await getCourses();
+        setCourses(fetchedCourses);
+    };
+    fetchCourses();
+  }, []);
 
   const handleFormSubmit = (values: any) => {
     toast({
